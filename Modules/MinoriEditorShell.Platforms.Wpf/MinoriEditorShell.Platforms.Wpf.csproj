@@ -43,6 +43,6 @@
 		<PackageReference Include="Dirkster.AvalonDock.Themes.VS2013" Version="4.72.1" />
 		<PackageReference Include="MahApps.Metro" Version="3.0.0-alpha0476" />
 		<PackageReference Include="MvvmCross.Platforms.Wpf" Version="10.1.2" />
-		<PackageReference Include="System.Text.Json" Version="10.0.2" />
+		<PackageReference Include="System.Text.Json" Version="10.0.16" />
 	</ItemGroup>
 </Project>
