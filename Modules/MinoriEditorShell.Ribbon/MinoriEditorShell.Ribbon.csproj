@@ -23,6 +23,6 @@
 		<PackageReference Include="Fluent.Ribbon" Version="11.0.2" />
 		<PackageReference Include="MvvmCross" Version="10.1.2" />
 		<PackageReference Include="MvvmCross.Platforms.Wpf" Version="10.1.2" />
-		<PackageReference Include="System.Text.Json" Version="10.0.2" />
+		<PackageReference Include="System.Text.Json" Version="11.0.1" />
 	</ItemGroup>
 </Project>
