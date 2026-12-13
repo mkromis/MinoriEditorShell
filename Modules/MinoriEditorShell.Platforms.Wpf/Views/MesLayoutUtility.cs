@@ -1,6 +1,6 @@
 using AvalonDock;
 using AvalonDock.Layout;
-using AvalonDock.Layout.Serialization;
+using AvalonDock.Serializer.Xml;
 using MinoriEditorShell.Services;
 using System;
 using System.Collections.Generic;
@@ -37,7 +37,8 @@ namespace MinoriEditorShell.Platforms.Wpf.Views
                             //if (anchorable.IsActive)
                             //    tool.Activate();
 
-                            tool.IsSelected = e.Model.IsSelected;
+                            // Property not found
+                            // tool.IsSelected = e.Model.IsSelected;
 
                             return;
                         }

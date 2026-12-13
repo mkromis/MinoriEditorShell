@@ -1,0 +1,40 @@
+<Solution>
+  <Folder Name="/!Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".github/workflows/build.yml" />
+    <File Path="CHANGELOG.md" />
+    <File Path="coverlet.runsettings" />
+    <File Path="GitVersion.yml" />
+    <File Path="LICENCE.txt" />
+    <File Path="README.md" />
+    <File Path="Rebracer.xml" />
+  </Folder>
+  <Folder Name="/!Solution Items/Images/">
+    <File Path="Images/BlueDemoApp.png" />
+    <File Path="Images/Ribbon-Demo.png" />
+    <File Path="Images/VirtualCanvasModule.png" />
+  </Folder>
+  <Folder Name="/Demos/" />
+  <Folder Name="/Demos/MinoriDemo/">
+    <Project Path="Demos/MinoriDemo/MinoriDemo.Core/MinoriDemo.Core.csproj" />
+    <Project Path="Demos/MinoriDemo/MinoriDemo.RibbonWpf/MinoriDemo.RibbonWpf.csproj" />
+    <Project Path="Demos/MinoriDemo/MinoriDemo.Wpf/MinoriDemo.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/Demos/SimpleDemo/">
+    <Project Path="Demos/SimpleDemo/SimpleDemo.Core/SimpleDemo.Core.csproj" />
+    <Project Path="Demos/SimpleDemo/SimpleDemo.RibbonWpf/SimpleDemo.RibbonWpf.csproj" />
+    <Project Path="Demos/SimpleDemo/SimpleDemo.Wpf/SimpleDemo.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/Modules/">
+    <Project Path="Modules/MinoriEditorShell.Platforms.Wpf/MinoriEditorShell.Platforms.Wpf.csproj" />
+    <Project Path="Modules/MinoriEditorShell.Ribbon/MinoriEditorShell.Ribbon.csproj" />
+    <Project Path="Modules/MinoriEditorShell.VirtualCanvas.Platforms.Wpf/MinoriEditorShell.VirtualCanvas.Platforms.Wpf.csproj" />
+    <Project Path="Modules/MinoriEditorShell.VirtualCanvas/MinoriEditorShell.VirtualCanvas.csproj" />
+    <Project Path="Modules/MinoriEditorShell/MinoriEditorShell.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/MinoriEditorShell.Platforms.WpfTests/MinoriEditorShell.Platforms.WpfTests.csproj" />
+    <Project Path="Tests/MinoriEditorShell.RibbonTests/MinoriEditorShell.RibbonTests.csproj" />
+    <Project Path="Tests/MinoriEditorShellTests/MinoriEditorShellTests.csproj" />
+  </Folder>
+</Solution>
