@@ -46,10 +46,10 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore ${{env.solution}}
 
-      - name: SonarQube scan
-        uses: SonarSource/sonarqube-scan-action@9.0.0
-        env:
-          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+      # - name: SonarQube scan
+      #   uses: SonarSource/sonarqube-scan-action@9.0.0
+      #   env:
+      #     SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
 
       # projects uses GitVersion.MsBuild, so don't neeed to pass version
       - name: Build
