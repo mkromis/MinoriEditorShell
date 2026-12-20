@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net461;netstandard2.0</TargetFrameworks>
+        <TargetFramework>netstandard2.0</TargetFramework>
         <Description>
             MinoriEditorStudio is an application shell similar in concept to the Visual Studio Shell.
             It uses AvalonDock and has an MVVM architecture based on MvvmCross.
@@ -23,16 +23,16 @@
         <None Include="Platforms\**\*" />
         <None Remove="Platforms\Wpf\Themes\MesThemeBase.cs" />
 
-        <PackageReference Include="MvvmCross" Version="6.4.1" />
-        <PackageReference Include="MvvmCross.Plugin.Messenger" Version="6.4.1" />
-        <PackageReference Include="GitVersionTask" Version="5.0.1">
+        <PackageReference Include="MvvmCross" Version="10.1.2" />
+        <PackageReference Include="MvvmCross.Plugin.Messenger" Version="10.1.2" />
+        <PackageReference Include="GitVersionTask" Version="5.5.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="MvvmCross.Plugin.ResxLocalization" Version="6.4.1" />
-        <PackageReference Include="System.ComponentModel.Composition" Version="4.7.2" />
-        <PackageReference Include="System.Configuration.ConfigurationManager" Version="4.7.2" />
-        <PackageReference Include="System.Drawing.Common" Version="4.7.2" />
+        <PackageReference Include="MvvmCross.Plugin.ResxLocalization" Version="10.1.2" />
+        <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
+        <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
+        <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
     </ItemGroup>
 
     <ItemGroup Condition=" $(TargetFramework.StartsWith('netstandard')) ">
@@ -40,7 +40,7 @@
 
         <PackageReference Include="System.ComponentModel" Version="4.3.0" />
         <!--<PackageReference Include="System.ComponentModel.Composition" Version="4.6.0" />-->
-        <PackageReference Include="System.Drawing.Common" Version="4.6.0" />
+        <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
     </ItemGroup>
 
     <ItemGroup Condition=" $(TargetFramework.StartsWith('net4')) ">
@@ -49,10 +49,10 @@
         </Page>
         <Compile Include="Platforms\Wpf\**\*.cs" />
 
-        <PackageReference Include="Dirkster.AvalonDock" Version="3.6.0" />
-        <PackageReference Include="Dirkster.AvalonDock.Themes.VS2013" Version="3.6.0" />
-        <PackageReference Include="MahApps.Metro" Version="1.6.5" />
-        <PackageReference Include="MvvmCross.Platforms.Wpf" Version="6.4.1" />
+        <PackageReference Include="Dirkster.AvalonDock" Version="5.1.0" />
+        <PackageReference Include="Dirkster.AvalonDock.Themes.VS2013" Version="5.1.0" />
+        <PackageReference Include="MahApps.Metro" Version="2.4.11" />
+        <PackageReference Include="MvvmCross.Platforms.Wpf" Version="10.1.2" />
 
         <Reference Include="PresentationCore" />
         <Reference Include="PresentationFramework" />

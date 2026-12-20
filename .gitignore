@@ -262,3 +262,7 @@ __pycache__/
 /Modules/MinoriEditorStudio.VirtualCanvas/MinoriEditorStudio.VirtualCanvas.xml
 /Modules/MinoriEditorShell.VirtualCanvas/MinoriEditorStudio.VirtualCanvas.xml
 /.sonarqube
+
+
+# Dotnet bug with subfolders
+*.sln
