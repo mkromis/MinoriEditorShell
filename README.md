@@ -1,9 +1,5 @@
 # MinoriEditorShell
 
-## Contact
-
-[![Join the chat at https://gitter.im/MinoriEditorShell/community](https://badges.gitter.im/MinoriEditorShell/community.svg)](https://gitter.im/MinoriEditorShell/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-
 ## Status
 [![Verification Build](https://github.com/mkromis/MinoriEditorShell/actions/workflows/build.yml/badge.svg)](https://github.com/mkromis/MinoriEditorShell/actions/workflows/build.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=mkromis_MinoriEditorShell&metric=alert_status)](https://sonarcloud.io/dashboard?id=mkromis_MinoriEditorShell)
@@ -19,9 +15,10 @@ Dual-Licensed with either
 [![Apache](https://img.shields.io/badge/license-Apache-blue.svg)](https://github.com/mkromis/MinoriEditorShell/blob/master/LICENCE.txt) or
 [![MS-PL](https://img.shields.io/badge/license-MsPL-blue.svg)](https://github.com/mkromis/MinoriEditorShell/blob/master/LICENCE.txt)
 
-## MvvmCross 9 troubleshooting / Known Issues
+## MvvmCross 11 troubleshooting / Known Issues
 
-* dot net v6 or greater to be compatable with dependencies.
+* dotnet v10 or greater is needed to be compatible with dependencies.
+* If upgrading from v1, see MvvmCross migration document [Upgrade to MvvmCross v11](https://www.mvvmcross.com/documentation/upgrading/upgrade-to-mvvmcross-11?scroll=1968)
 * If view does not showing add `[MvxContentPresentation]` for MesDocuments or Main Content view .i.e. MainView.
 * Add`[MvxWindowPresentation]` for windows.
 * If using logging you only need `ILoggerFactory`, otherwise return null.
@@ -32,14 +29,14 @@ The goal is to minimize the main library into a more concise library. Thus the f
 * Command interface was moved to MinoriEditorShell.Command -- This is currently un-tested and no nuget yet.
 * Undo - Redo interface was moved to MinoriEditorShell.History -- This is currently un-tested and no nuget yet.
 
-* IMesManager renamed to IMesDocumentManager to clarify what the manager does, manages documents/persistant documents and tools.
+* IMesManager renamed to IMesDocumentManager to clarify what the manager does, manages documents/persistent documents and tools.
 * IMesSettings is for custom setting view models in the settings manager, (Still need to have a view for them in platform target).
 * IMesSettingsManger is for managing all of the settings view models. 
 
 ## Build environment
 
-For windows this is currently being ran on Visual Studio 2019 Community edition with **.Net Core cross platform development**, and **.Net Desktop Environment**
-This project depends on netstandard library for its core build. Future plans involves targeting other platforms.
+For windows this is currently being built on Visual Studio 2026 Community edition or Visual Studio Code.
+This project depends on dotnet 10 libraries for its core build. Future plans involves targeting other platforms.
 
 ## What is this
 

@@ -1,9 +1,9 @@
-next-version: 1.0.0
+next-version: 2.0.0
 assembly-versioning-scheme: MajorMinorPatch
 assembly-file-versioning-scheme: MajorMinorPatchTag
 mode: ContinuousDeployment
-tag-prefix: '[vV]'
-continuous-delivery-fallback-tag: ''
+tag-prefix: "[vV]"
+continuous-delivery-fallback-tag: ""
 major-version-bump-message: '\+semver:\s?(breaking|major)'
 minor-version-bump-message: '\+semver:\s?(feature|minor)'
 patch-version-bump-message: '\+semver:\s?(fix|patch)'
@@ -27,14 +27,14 @@ branches:
     pre-release-weight: 0
   stable:
     mode: ContinuousDeployment
-    tag: ''
+    tag: ""
     increment: Patch
     prevent-increment-of-merged-branch-version: true
     track-merge-target: false
     regex: ^stable$
     source-branches:
-    - develop
-    - release
+      - develop
+      - release
     tracks-release-branches: false
     is-release-branch: false
     is-mainline: true
@@ -47,10 +47,10 @@ branches:
     track-merge-target: false
     regex: ^releases?[/-]
     source-branches:
-    - develop
-    - stable
-    - support
-    - release
+      - develop
+      - stable
+      - support
+      - release
     tracks-release-branches: false
     is-release-branch: true
     is-mainline: false
@@ -63,12 +63,12 @@ branches:
     track-merge-target: false
     regex: ^features?[/-]
     source-branches:
-    - develop
-    - stable
-    - release
-    - feature
-    - support
-    - hotfix
+      - develop
+      - stable
+      - release
+      - feature
+      - support
+      - hotfix
     tracks-release-branches: false
     is-release-branch: false
     is-mainline: false
@@ -82,12 +82,12 @@ branches:
     track-merge-target: false
     regex: ^(pull|pull\-requests|pr)[/-]
     source-branches:
-    - develop
-    - stable
-    - release
-    - feature
-    - support
-    - hotfix
+      - develop
+      - stable
+      - release
+      - feature
+      - support
+      - hotfix
     tracks-release-branches: false
     is-release-branch: false
     is-mainline: false
@@ -100,22 +100,22 @@ branches:
     track-merge-target: false
     regex: ^hotfix(es)?[/-]
     source-branches:
-    - develop
-    - stable
-    - support
+      - develop
+      - stable
+      - support
     tracks-release-branches: false
     is-release-branch: false
     is-mainline: false
     pre-release-weight: 30000
   support:
     mode: ContinuousDeployment
-    tag: ''
+    tag: ""
     increment: Patch
     prevent-increment-of-merged-branch-version: true
     track-merge-target: false
     regex: ^support[/-]
     source-branches:
-    - stable
+      - stable
     tracks-release-branches: false
     is-release-branch: false
     is-mainline: true
