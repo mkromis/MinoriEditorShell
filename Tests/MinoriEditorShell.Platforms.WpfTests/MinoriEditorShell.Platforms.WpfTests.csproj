@@ -15,8 +15,8 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="MvvmCross.Plugin.Messenger" Version="10.1.2" />
-    <PackageReference Include="MvvmCross.Tests" Version="10.1.2" />
+    <PackageReference Include="MvvmCross.Plugin.Messenger" Version="11.0.0" />
+    <PackageReference Include="MvvmCross.Tests" Version="11.0.0" />
     <PackageReference Include="System.Text.Json" Version="11.0.1" />
   </ItemGroup>
 

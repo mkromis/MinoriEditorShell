@@ -23,13 +23,13 @@
         <None Include="Platforms\**\*" />
         <None Remove="Platforms\Wpf\Themes\MesThemeBase.cs" />
 
-        <PackageReference Include="MvvmCross" Version="10.1.2" />
-        <PackageReference Include="MvvmCross.Plugin.Messenger" Version="10.1.2" />
+        <PackageReference Include="MvvmCross" Version="11.0.0" />
+        <PackageReference Include="MvvmCross.Plugin.Messenger" Version="11.0.0" />
         <PackageReference Include="GitVersionTask" Version="5.5.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="MvvmCross.Plugin.ResxLocalization" Version="10.1.2" />
+        <PackageReference Include="MvvmCross.Plugin.ResxLocalization" Version="11.0.0" />
         <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
         <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
         <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
@@ -51,8 +51,8 @@
 
         <PackageReference Include="Dirkster.AvalonDock" Version="5.1.0" />
         <PackageReference Include="Dirkster.AvalonDock.Themes.VS2013" Version="5.1.0" />
-        <PackageReference Include="MahApps.Metro" Version="2.4.11" />
-        <PackageReference Include="MvvmCross.Platforms.Wpf" Version="10.1.2" />
+        <PackageReference Include="MahApps.Metro" Version="3.0.0" />
+        <PackageReference Include="MvvmCross.Platforms.Wpf" Version="11.0.0" />
 
         <Reference Include="PresentationCore" />
         <Reference Include="PresentationFramework" />
