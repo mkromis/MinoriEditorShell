@@ -23,9 +23,9 @@ namespace MinoriEditorShell.Platforms.Wpf.ViewModels
         private IMesTheme _selectedTheme;
         private String _selectedLanguage;
 
-        public MesGeneralSettingsViewModel()
+        public MesGeneralSettingsViewModel(IMesThemeManager themeManager)
         {
-            _themeManager = Mvx.IoCProvider.Resolve<IMesThemeManager>();
+            _themeManager = themeManager;
             SelectedTheme = _themeManager.CurrentTheme;
             SelectedLanguage = Properties.Settings.Default.LanguageCode;
         }

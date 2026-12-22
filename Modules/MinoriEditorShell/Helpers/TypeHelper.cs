@@ -1,15 +1,14 @@
-﻿using MvvmCross.IoC;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 
-namespace MinoriEditorShell.Extensions
+namespace MinoriEditorShell.Helpers
 {
     /// <summary>
     /// Helper classes to IocProvider
     /// </summary>
-    public static class IocProviderExtensions
+    public static class TypeHelper
     {
         /// <summary>
         /// Try to instantiate all non-abstract classes
@@ -17,12 +16,12 @@ namespace MinoriEditorShell.Extensions
         /// <typeparam name="T"></typeparam>
         /// <param name="_"></param>
         /// <returns></returns>
-        public static IEnumerable<T> GetAll<T>(this IMvxIoCProvider _) where T : class
+        public static IEnumerable<T> GetAll<T>() where T : class
         {
             // Setup results
             List<T> results = [];
 
-            var assemblies = AppDomain.CurrentDomain.GetAssemblies().OrderBy(x => x.FullName);
+            Assembly[] assemblies = [.. AppDomain.CurrentDomain.GetAssemblies().OrderBy(x => x.FullName)];
             foreach (Assembly assembly in assemblies)
             {
                 Type[] types = assembly.GetTypes();

@@ -38,10 +38,11 @@ namespace MinoriEditorShell.Platforms.Wpf.Views
                     return _bindingContext;
                 }
 
-                if (Mvx.IoCProvider != null)
-                {
-                    this.CreateBindingContext();
-                }
+#warning fix binding context
+                //if (Mvx.IoCProvider != null)
+                //{
+                //    this.CreateBindingContext();
+                //}
 
                 return _bindingContext;
             }
@@ -65,11 +66,12 @@ namespace MinoriEditorShell.Platforms.Wpf.Views
         {
             if (this == Application.Current.MainWindow)
             {
+#warning fix setup
                 // Application startup
-                (Application.Current as MvxApplication).ApplicationInitialized();
+                // (Application.Current as MvxApplication).ApplicationInitialized();
 
                 // Init mes setup
-                Mvx.IoCProvider.Resolve<IMesThemeManager>();
+                // Mvx.IoCProvider.Resolve<IMesThemeManager>();
 
 #warning fix style
                 //WindowCloseButtonStyle = Application.Current.Resources.MergedDictionaries
@@ -99,14 +101,15 @@ namespace MinoriEditorShell.Platforms.Wpf.Views
             String themeName = Properties.Settings.Default.ThemeName;
             if (String.IsNullOrEmpty(themeName)) themeName = blueTheme;
 
+#warning Fix Theme
             // Set theme from name
-            IMesThemeManager manager = Mvx.IoCProvider.Resolve<IMesThemeManager>();
-            IMesTheme theme = manager.Themes.FirstOrDefault(x => x.GetType().Name == themeName);
+            //IMesThemeManager manager = Mvx.IoCProvider.Resolve<IMesThemeManager>();
+            //IMesTheme theme = manager.Themes.FirstOrDefault(x => x.GetType().Name == themeName);
 
-            // Set to defualt if missing or error
-            theme ??= manager.Themes.First(x => x.GetType().Name == themeName);
+            //// Set to defualt if missing or error
+            //theme ??= manager.Themes.First(x => x.GetType().Name == themeName);
 
-            manager.SetCurrentTheme(theme.Name);
+            //manager.SetCurrentTheme(theme.Name);
 
             ViewModel?.ViewAppearing();
             ViewModel?.ViewAppeared();

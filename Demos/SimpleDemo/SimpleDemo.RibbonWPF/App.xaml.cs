@@ -9,6 +9,7 @@ namespace SimpleDemo.RibbonWpfCore
     /// </summary>
     public partial class App : MvxApplication
     {
-        protected override void RegisterSetup() => this.RegisterSetupType<Setup>();
+#warning setup
+        //protected override void RegisterSetup() => this.RegisterSetupType<Setup>();
     }
 }

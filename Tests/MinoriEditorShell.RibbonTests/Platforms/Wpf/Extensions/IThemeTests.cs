@@ -2,7 +2,6 @@
 using MinoriEditorShell.Platforms.Wpf.Services;
 using MinoriEditorShell.Services;
 using MvvmCross.Binding.Extensions;
-using MvvmCross.IoC;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,14 +14,15 @@ namespace MinoriEditorShell.RibbonTests.Wpf.Platforms.Wpf.Extensions
         protected override void AdditionalSetup()
         {
             String _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
-            new MvvmCross.Plugin.Messenger.Plugin().Load(Ioc);
+            //new MvvmCross.Plugin.Messenger.Plugin().Load(Ioc);
 
             // register necessary interfaces
 
-            Ioc.ConstructAndRegisterSingleton<IMesThemeManager, MesThemeManager>();
+            //Ioc.ConstructAndRegisterSingleton<IMesThemeManager, MesThemeManager>();
 
             // Register themes
-            new Ribbon.Platforms.Wpf.Plugin().Load(Ioc);
+            // new Ribbon.Platforms.Wpf.Plugin().Load(Ioc);
+            throw new NotImplementedException();
         }
 
         [TestMethod]

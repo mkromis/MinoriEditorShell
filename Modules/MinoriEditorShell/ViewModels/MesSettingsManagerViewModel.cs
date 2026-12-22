@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 using MinoriEditorShell.DataClasses;
-using MinoriEditorShell.Extensions;
+using MinoriEditorShell.Helpers;
 using MinoriEditorShell.Properties;
 using MinoriEditorShell.Services;
 using MvvmCross;
@@ -21,10 +21,14 @@ namespace MinoriEditorShell.Platforms.Wpf.ViewModels
     {
         private MesSettingsTreeItem _selectedPage;
         private IEnumerable<IMesSettings> _settingsEditors;
+        private readonly IMesSettingsManager _settingsManager;
+        private readonly IMvxViewsContainer _viewContainer;
         private String displayName;
 
-        public MesSettingsManagerViewModel(IMvxNavigationService navigationService)
+        public MesSettingsManagerViewModel(IMvxNavigationService navigationService, IMvxViewsContainer viewsContainer, IMesSettingsManager mesSettingsManager)
         {
+            _settingsManager = mesSettingsManager;
+            _viewContainer = viewsContainer;
             NavigationService = navigationService;
             DisplayName = Resources.SettingsDisplayName;
         }
@@ -46,19 +50,18 @@ namespace MinoriEditorShell.Platforms.Wpf.ViewModels
 
         public IMvxCommand ShowCommand => new MvxCommand(() =>
         {
-            IMesSettingsManager settingsManager = Mvx.IoCProvider.Resolve<IMesSettingsManager>();
-            NavigationService.Navigate(settingsManager);
+            NavigationService.Navigate(_settingsManager);
         });
 
         private IMvxNavigationService NavigationService { get; }
 
         public override async Task Initialize()
         {
-            IMvxViewsContainer viewFinder = Mvx.IoCProvider.Resolve<IMvxViewsContainer>();
+            IMvxViewsContainer viewFinder = _viewContainer;
             await base.Initialize();
 
             List<MesSettingsTreeItem> pages = [];
-            _settingsEditors = Mvx.IoCProvider.GetAll<IMesSettings>();
+            _settingsEditors = TypeHelper.GetAll<IMesSettings>();
 
             foreach (IMesSettings settingsEditor in _settingsEditors)
             {

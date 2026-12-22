@@ -54,9 +54,9 @@ namespace MinoriEditorShell.ViewModels
 
         public IMesLayoutItemStatePersister LayoutItemStatePersister { get; private set; }
 
-        public MesDocumentManagerViewModel()
+        public MesDocumentManagerViewModel(IMesLayoutItemStatePersister mesLayoutItemStatePersister)
         {
-            LayoutItemStatePersister = Mvx.IoCProvider.Resolve<IMesLayoutItemStatePersister>();
+            LayoutItemStatePersister = mesLayoutItemStatePersister;
 
             //((IActivate)this).Activate();
 

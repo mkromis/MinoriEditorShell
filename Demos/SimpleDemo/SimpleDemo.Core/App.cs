@@ -5,13 +5,14 @@ using SimpleDemo.Core.ViewModels;
 
 namespace SimpleDemo.Core
 {
-    public class App : MvxApplication
-    {
-        public override void Initialize()
-        {
-            Mvx.IoCProvider.RegisterType<ICalculationService, CalculationService>();
+#warning Fix Application
+    //public class App : MvxApplication
+    //{
+    //    public override void Initialize()
+    //    {
+    //        Mvx.IoCProvider.RegisterType<ICalculationService, CalculationService>();
 
-            RegisterAppStart<MainViewModel>();
-        }
-    }
+    //        RegisterAppStart<MainViewModel>();
+    //    }
+    //}
 }

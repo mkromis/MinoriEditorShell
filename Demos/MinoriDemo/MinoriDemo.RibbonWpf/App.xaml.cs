@@ -11,12 +11,13 @@ namespace MinoriDemo.RibbonWPF
     /// </summary>
     public partial class App : MvxApplication
     {
-        public override void ApplicationInitialized()
-        {
-            base.ApplicationInitialized();
-            Mvx.IoCProvider.RegisterType<ITestShape, TestShape>();
-        }
+#warning fix setup
+        //public override void ApplicationInitialized()
+        //{
+        //    base.ApplicationInitialized();
+        //    Mvx.IoCProvider.RegisterType<ITestShape, TestShape>();
+        //}
 
-        protected override void RegisterSetup() => this.RegisterSetupType<Setup>();
+        //protected override void RegisterSetup() => this.RegisterSetupType<Setup>();
     }
 }

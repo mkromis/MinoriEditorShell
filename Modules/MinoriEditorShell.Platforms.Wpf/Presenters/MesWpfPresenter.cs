@@ -34,7 +34,8 @@ namespace MinoriEditorShell.Platforms.Wpf.Presenters
             if (mainWindow is IMesWindow mesWindow)
             {
                 _log?.LogTrace("Setting IMesWindow to main window");
-                Mvx.IoCProvider.RegisterSingleton<IMesWindow>(mesWindow);
+#warning fix IMesWindow
+                //Mvx.IoCProvider.RegisterSingleton<IMesWindow>(mesWindow);
             }
         }
 
@@ -51,44 +52,46 @@ namespace MinoriEditorShell.Platforms.Wpf.Presenters
         {
             try
             {
-                // Everything that passes here should be a view
-                IMvxView view = element as IMvxView;
-                IMesDocumentManager manager = Mvx.IoCProvider.Resolve<IMesDocumentManager>();
+#warning fix resolve 
+                //// Everything that passes here should be a view
+                //IMvxView view = element as IMvxView;
+                //IMesDocumentManager manager = Mvx.IoCProvider.Resolve<IMesDocumentManager>();
 
-                // from which we can now get the view model.
-                switch (view.ViewModel)
-                {
-                    case IMesDocument document:
+                //// from which we can now get the view model.
+                //switch (view.ViewModel)
+                //{
+                //    case IMesDocument document:
 
-                        // Try to set view, this is needed for DocumentManager
-                        IMesDocument docViewModel = (IMesDocument)view.ViewModel;
-                        docViewModel.View = view; // Needed for Binding with AvalonDock
+                //        // Try to set view, this is needed for DocumentManager
+                //        IMesDocument docViewModel = (IMesDocument)view.ViewModel;
+                //        docViewModel.View = view; // Needed for Binding with AvalonDock
 
-                        // Add to manager model
-                        manager.Documents.Add(docViewModel);
-                        _log?.LogTrace("Add {document} to IMesDocumentManager.Documents", document);
-                        return true;
+                //        // Add to manager model
+                //        manager.Documents.Add(docViewModel);
+                //        _log?.LogTrace("Add {document} to IMesDocumentManager.Documents", document);
+                //        return true;
 
-                    case IMesTool tool:
-                        // Try to set view, this is needed for DocumentManager
-                        IMesTool toolViewModel = (IMesTool)view.ViewModel;
-                        toolViewModel.View = view; // Needed for Binding with AvalonDock
+                //    case IMesTool tool:
+                //        // Try to set view, this is needed for DocumentManager
+                //        IMesTool toolViewModel = (IMesTool)view.ViewModel;
+                //        toolViewModel.View = view; // Needed for Binding with AvalonDock
 
-                        // Add to manager model
-                        manager.Tools.Add(toolViewModel);
-                        _log?.LogTrace("Add {tool} to IDocumentManager.Tools", tool);
-                        return true;
+                //        // Add to manager model
+                //        manager.Tools.Add(toolViewModel);
+                //        _log?.LogTrace("Add {tool} to IDocumentManager.Tools", tool);
+                //        return true;
 
-                    default:
-                        _log?.LogTrace("Passing to parent {ViewModel}", view.ViewModel);
-                        return await base.ShowContentView(element, attribute, request);
-                }
+                //    default:
+                //        _log?.LogTrace("Passing to parent {ViewModel}", view.ViewModel);
+                //        return await base.ShowContentView(element, attribute, request);
+                //}
             }
             catch (Exception exception)
             {
                 _log?.LogError(exception, "Error seen during navigation request to {Name}", request.ViewModelType.Name);
                 throw;
             }
+            return false;
         }
     }
 }

@@ -34,8 +34,9 @@ namespace MinoriDemo.Core.ViewModels
             _statusBar = statusBar;
             _statusBar.Text = "Ready";
 
-            Mvx.IoCProvider.Resolve<IMesWindow>().DisplayName =
-                $"Minori Demo v{Assembly.GetExecutingAssembly().GetName().Version.ToString(3)}";
+#warning Fix title
+            //Mvx.IoCProvider.Resolve<IMesWindow>().DisplayName =
+            //    $"Minori Demo v{Assembly.GetExecutingAssembly().GetName().Version.ToString(3)}";
         }
 
         public VirtualCanvasViewModel CanvasModel
@@ -50,8 +51,9 @@ namespace MinoriDemo.Core.ViewModels
         {
             if (CanvasModel == null)
             {
-                CanvasModel = new VirtualCanvasViewModel();
-                await NavigationService.Navigate(CanvasModel);
+#warning fix CanvasModel
+                //CanvasModel = new VirtualCanvasViewModel();
+                //await NavigationService.Navigate(CanvasModel);
             }
             else
             {
@@ -59,7 +61,8 @@ namespace MinoriDemo.Core.ViewModels
             }
         });
 
-        public ICommand SettingsCommand => Mvx.IoCProvider.Resolve<IMesSettingsManager>().ShowCommand;
+#warning fix settings
+        public ICommand SettingsCommand => throw new NotImplementedException(); //Mvx.IoCProvider.Resolve<IMesSettingsManager>().ShowCommand;
 
         public Color TestColor
         {
@@ -71,18 +74,19 @@ namespace MinoriDemo.Core.ViewModels
         public ICommand ToolTestCommand => new MvxCommand(() => NavigationService.Navigate<ToolSampleViewModel>());
         public Double ZoomValue { get; set; }
 
-        private T OpenAndFocus<T>() where T : MesDocument
-        {
-            T vm = (T)_manager.Documents.FirstOrDefault(x => x is T);
-            if (vm == null)
-            {
-                vm = Mvx.IoCProvider.Resolve<T>();
-                NavigationService.Navigate(vm);
-            }
+#warning fix OpenAndFocus
+        //private T OpenAndFocus<T>() where T : MesDocument
+        //{
+        //    T vm = (T)_manager.Documents.FirstOrDefault(x => x is T);
+        //    if (vm == null)
+        //    {
+        //        vm = Mvx.IoCProvider.Resolve<T>();
+        //        NavigationService.Navigate(vm);
+        //    }
 
-            // if not exist
-            _manager.ActiveItem = vm;
-            return vm;
-        }
+        //    // if not exist
+        //    _manager.ActiveItem = vm;
+        //    return vm;
+        //}
     }
 }

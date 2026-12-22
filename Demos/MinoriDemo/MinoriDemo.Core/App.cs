@@ -3,8 +3,10 @@ using MvvmCross.ViewModels;
 
 namespace MinoriDemo.Core
 {
-    public class App : MvxApplication
-    {
-        public override void Initialize() => RegisterAppStart<MainViewModel>();
-    }
+#warning fix application
+    //    public class App : MvxApplication
+    //    {
+    //#warning fix setup
+    //        //public override void Initialize() => RegisterAppStart<MainViewModel>();
+    //    }
 }

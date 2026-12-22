@@ -1,9 +1,11 @@
-﻿using MinoriDemo.Core.Modules.VirtualCanvas.Models;
+﻿using Microsoft.Extensions.DependencyInjection;
+using MinoriDemo.Core.Modules.VirtualCanvas.Models;
 using MinoriEditorShell.Services;
 using MinoriEditorShell.VirtualCanvas.Extensions;
 using MinoriEditorShell.VirtualCanvas.Services;
 using MvvmCross;
 using MvvmCross.Commands;
+using MvvmCross.Hosting;
 using System;
 using System.Drawing;
 using System.Globalization;
@@ -37,12 +39,13 @@ namespace MinoriDemo.Core.ViewModels
 
         public ICommand OnHelpCommand => new MvxCommand(() =>
         {
-            Mvx.IoCProvider.Resolve<IMesMessageBox>().Alert(
-                "Click left mouse button and drag to pan the view " +
-                "Hold Control-Key and run mouse wheel to zoom in and out " +
-                "Click middle mouse button to turn on auto-scrolling " +
-                "Hold Control-Key and drag the mouse with left button down to draw a rectangle to zoom into that region.",
-                "User Interface");
+#warning fix message box
+            //Mvx.IoCProvider.Resolve<IMesMessageBox>().Alert(
+            //    "Click left mouse button and drag to pan the view " +
+            //    "Hold Control-Key and run mouse wheel to zoom in and out " +
+            //    "Click middle mouse button to turn on auto-scrolling " +
+            //    "Hold Control-Key and drag the mouse with left button down to draw a rectangle to zoom into that region.",
+            //    "User Interface");
         });
 
         public ICommand DumpQuadTreeCommand => new MvxCommand(() =>
@@ -95,10 +98,11 @@ namespace MinoriDemo.Core.ViewModels
             set => Zoom.Value = value;
         }
 
-        public VirtualCanvasViewModel()
+        public VirtualCanvasViewModel(IMesStatusBar statusBar)
         {
             // Update Statusbar
-            _statusbar = Mvx.IoCProvider.Resolve<IMesStatusBar>();
+            //_statusbar = Mvx.IoCProvider.Resolve<IMesStatusBar>();
+            _statusbar = statusBar;
             _statusbar.Text = "Loading";
         }
 
@@ -158,7 +162,7 @@ namespace MinoriDemo.Core.ViewModels
                 TestShapeType type = (TestShapeType)r.Next(0, (Int32)TestShapeType.Last);
 
                 //Color color = HlsColor.ColorFromHLS((int)((x * 240) / _cols), 100, (int)(240 - ((y * 240) / _rows)));
-                ITestShape shape = Mvx.IoCProvider.Resolve<ITestShape>();
+                ITestShape shape = MvxHost.Current?.Services.GetRequiredService<ITestShape>();
                 shape.Initialize(new RectangleF(pos, size), type, r);
                 SetRandomBrushes(shape, r);
                 Graph.AddVirtualChild(shape);

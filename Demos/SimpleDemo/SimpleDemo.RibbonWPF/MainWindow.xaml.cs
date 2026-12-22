@@ -12,7 +12,8 @@ namespace SimpleDemo.RibbonWpfCore
         {
             InitializeComponent();
 
-            Mvx.IoCProvider.Resolve<IMesThemeManager>().SetCurrentTheme("Blue");
+#warning fix theme
+            //Mvx.IoCProvider.Resolve<IMesThemeManager>().SetCurrentTheme("Blue");
         }
     }
 }

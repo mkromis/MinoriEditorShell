@@ -1,5 +1,5 @@
 using Microsoft.Extensions.Logging;
-using MinoriEditorShell.Extensions;
+using MinoriEditorShell.Helpers;
 using MinoriEditorShell.Messages;
 using MinoriEditorShell.Services;
 using MvvmCross;
@@ -19,18 +19,20 @@ namespace MinoriEditorShell.Platforms.Wpf.Services
 
         // IOC
         private readonly IMvxMessenger _messenger;
+        private readonly IMvxMainThreadAsyncDispatcher _threadAsyncDispatcher;
 
         /// <summary>
         /// Local theme menager
         /// </summary>
         /// <param name="messenger"></param>
-        public MesThemeManager(IMvxMessenger messenger)
+        public MesThemeManager(IMvxMessenger messenger, IMvxMainThreadAsyncDispatcher threadAsyncDispatcher)
         {
             // Resolve logger manually, Don't force user to have logger
             _log = MvxLogHost.GetLog<MesThemeManager>();
             _messenger = messenger;
+            _threadAsyncDispatcher = threadAsyncDispatcher;
 
-            Themes = Mvx.IoCProvider.GetAll<IMesTheme>();
+            Themes = TypeHelper.GetAll<IMesTheme>();
 
             _messenger.Subscribe<MesSettingsChangedMessage>((x) =>
             {
@@ -57,8 +59,7 @@ namespace MinoriEditorShell.Platforms.Wpf.Services
                 CurrentTheme = theme;
 
                 // Setup asnc info
-                Mvx.IoCProvider.Resolve<IMvxMainThreadAsyncDispatcher>()
-                    .ExecuteOnMainThreadAsync(() =>
+                _threadAsyncDispatcher.ExecuteOnMainThreadAsync(() =>
                 {
                     // Setup app style
                     ResourceDictionary appTheme =

@@ -12,13 +12,13 @@ namespace MinoriEditorShell.Platforms.Wpf.Views
 {
     public partial class MesDocumentManagerView : IMesDocumentManagerView
     {
-        public MesDocumentManagerView()
+        public MesDocumentManagerView(IMesDocumentManager mesDocumentManager)
         {
             InitializeComponent();
 
             try
             {
-                IMesDocumentManager manager = Mvx.IoCProvider.Resolve<IMesDocumentManager>();
+                IMesDocumentManager manager = mesDocumentManager; // Mvx.IoCProvider.Resolve<IMesDocumentManager>();
                 manager.ManagerView = this;
                 DataContext = manager;
             }

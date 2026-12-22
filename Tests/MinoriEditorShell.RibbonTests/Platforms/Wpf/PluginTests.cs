@@ -7,7 +7,6 @@ using MinoriEditorShell.Services;
 using MinoriEditorShell.ViewModels;
 using Moq;
 using MvvmCross.Binding.Extensions;
-using MvvmCross.IoC;
 using MvvmCross.Plugin.Messenger;
 using MvvmCross.Tests;
 using System;
@@ -32,13 +31,14 @@ namespace MinoriEditorShell.Ribbon.Platforms.Wpf.Tests
             Ioc.RegisterSingleton(() => _mockMessenger.Object);
 
             // Register base classes
-            Ioc.LazyConstructAndRegisterSingleton<IMesDocumentManager, MesDocumentManagerViewModel>();
-            Ioc.LazyConstructAndRegisterSingleton<IMesStatusBar, MesStatusBarViewModel>();
-            Ioc.LazyConstructAndRegisterSingleton<IMesLayoutItemStatePersister, MesLayoutItemStatePersister>();
-            Ioc.RegisterType<IMesSettingsManager, MesSettingsManagerViewModel>();
+            //Ioc.LazyConstructAndRegisterSingleton<IMesDocumentManager, MesDocumentManagerViewModel>();
+            //Ioc.LazyConstructAndRegisterSingleton<IMesStatusBar, MesStatusBarViewModel>();
+            //Ioc.LazyConstructAndRegisterSingleton<IMesLayoutItemStatePersister, MesLayoutItemStatePersister>();
+            //Ioc.RegisterType<IMesSettingsManager, MesSettingsManagerViewModel>();
 
             // Register themes
-            Ioc.LazyConstructAndRegisterSingleton<IMesThemeManager, MesThemeManager>();
+            //Ioc.LazyConstructAndRegisterSingleton<IMesThemeManager, MesThemeManager>();
+            throw new NotImplementedException();
         }
 
         [TestMethod()]

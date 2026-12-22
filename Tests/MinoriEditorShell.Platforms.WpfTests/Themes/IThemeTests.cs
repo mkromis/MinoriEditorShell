@@ -1,7 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MinoriEditorShell.Platforms.Wpf.Services;
 using MinoriEditorShell.Services;
-using MvvmCross.IoC;
 using MvvmCross.Tests;
 using System;
 using System.Collections.Generic;
@@ -38,10 +37,11 @@ namespace MinoriEditorShell.Platforms.Wpf.Themes.Tests
         protected override void AdditionalSetup()
         {
             String _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
-            new MvvmCross.Plugin.Messenger.Plugin().Load(Ioc);
+            //new MvvmCross.Plugin.Messenger.Plugin().Load(Ioc);
 
             // register necessary interfaces
-            Ioc.ConstructAndRegisterSingleton<IMesThemeManager, MesThemeManager>();
+            //Ioc.ConstructAndRegisterSingleton<IMesThemeManager, MesThemeManager>();
+            throw new NotImplementedException();
         }
     }
 }
