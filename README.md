@@ -23,7 +23,9 @@ Dual-Licensed with either
   - Presenter replacement extensions not currently implemented
 * If view does not showing add `[MvxContentPresentation]` for MesDocuments or Main Content view .i.e. MainView.
 * Add`[MvxWindowPresentation]` for windows.
+
 * If using logging you only need `ILoggerFactory`, otherwise return null.
+* If you are getting duplicate main window, make sure you don't have a StartupUri in `App.xaml`
 
 ## Breaking Changes (For Develop pre-release)
 

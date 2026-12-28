@@ -20,7 +20,6 @@ namespace SimpleDemo.Wpf
                 .StartWith<MainViewModel>(o => o.AddViewAssembly(typeof(App).Assembly))
                 .ConfigureServices(services => services
                     .AddTransient<ICalculationService, CalculationService>()
-                    
                     // Add logging
                     .AddLogging(log => log
                         .SetMinimumLevel(0)
