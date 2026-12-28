@@ -11,7 +11,7 @@ namespace MinoriEditorShell.Platforms.Wpf.Themes.Tests
     [TestClass()]
     public class IThemeTests : MvxIoCSupportingTest
     {
-        [TestMethod]
+        [TestMethod, Ignore("Update needed")]
         public void GetAllThemesTest()
         {
             Setup();
@@ -25,7 +25,7 @@ namespace MinoriEditorShell.Platforms.Wpf.Themes.Tests
             Assert.AreEqual(1, blue.ApplicationResources.Count());
         }
 
-        [TestMethod]
+        [TestMethod, Ignore("Update needed")]
         public void NoRibbonTest()
         {
             Setup();

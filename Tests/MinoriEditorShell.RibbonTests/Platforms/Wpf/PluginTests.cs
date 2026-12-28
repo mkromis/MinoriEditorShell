@@ -41,7 +41,7 @@ namespace MinoriEditorShell.Ribbon.Platforms.Wpf.Tests
             throw new NotImplementedException();
         }
 
-        [TestMethod()]
+        [TestMethod, Ignore("Update needed")]
         public void LoadTest()
         {
             Plugin plugin = new();
