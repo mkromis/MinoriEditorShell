@@ -18,6 +18,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <PackageReference Include="MvvmCross" Version="11.0.0" />
+	  <PackageReference Include="MvvmCross.Plugin.Messenger" Version="11.0.0" />
 	  <PackageReference Include="System.Collections.Immutable" Version="11.0.1" />
 	  <PackageReference Include="System.Reflection.Metadata" Version="11.0.1" />
 	</ItemGroup>

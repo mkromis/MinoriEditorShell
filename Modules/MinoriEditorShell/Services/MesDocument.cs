@@ -1,5 +1,7 @@
+using Microsoft.Extensions.DependencyInjection;
 using MvvmCross;
 using MvvmCross.Commands;
+using MvvmCross.Hosting;
 using MvvmCross.Views;
 using System;
 using System.Windows.Input;
@@ -24,7 +26,8 @@ namespace MinoriEditorShell.Services
         /// <summary>
         /// Removes the document from manager
         /// </summary>
-        public override ICommand CloseCommand => new MvxCommand(() => Mvx.IoCProvider.Resolve<IMesDocumentManager>().Documents.Remove(this));
+        public override ICommand CloseCommand => new MvxCommand(() => MvxHost.Current?.Services.GetRequiredService<IMesDocumentManager>().Documents.Remove(this));
+#warning Fix IOC
 
 #warning Fix Toolbar
 #if false

@@ -48,13 +48,14 @@ namespace MinoriDemo.RibbonWPF.DataClasses
             {
                 _color = value;
 
-                Mvx.IoCProvider.Resolve<IMvxMainThreadAsyncDispatcher>()
-                .ExecuteOnMainThreadAsync(() =>
-                {
-                    IDictionary<String, SolidColorBrush> brushes = ThemeHelper.GetBrushes();
-                    brushes[Key] = new SolidColorBrush(value);
-                    ThemeHelper.SetBrushes(brushes);
-                });
+#warning fix main thread
+                //Mvx.IoCProvider.Resolve<IMvxMainThreadAsyncDispatcher>()
+                //.ExecuteOnMainThreadAsync(() =>
+                //{
+                //    IDictionary<String, SolidColorBrush> brushes = ThemeHelper.GetBrushes();
+                //    brushes[Key] = new SolidColorBrush(value);
+                //    ThemeHelper.SetBrushes(brushes);
+                //});
             }
         }
 

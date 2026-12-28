@@ -9,14 +9,14 @@ namespace MinoriEditorShell.Platforms.Wpf.Views
     /// </summary>
     public partial class MesStatusBarView : UserControl
     {
-        public MesStatusBarView()
+        public MesStatusBarView(IMesStatusBar statusBar)
         {
             InitializeComponent();
 
             // for Design Editor
             try
             {
-                IMesStatusBar statusBar = Mvx.IoCProvider.Resolve<IMesStatusBar>();
+                //IMesStatusBar statusBar = Mvx.IoCProvider.Resolve<IMesStatusBar>();
                 DataContext = statusBar;
             }
             catch { }

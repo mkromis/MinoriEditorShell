@@ -9,6 +9,7 @@ namespace MinoriDemo.WpfCore
     /// </summary>
     public partial class App : MvxApplication
     {
-        protected override void RegisterSetup() => this.RegisterSetupType<Setup>();
+#warning fix setup
+        //protected override void RegisterSetup() => this.RegisterSetupType<Setup>();
     }
 }

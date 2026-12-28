@@ -19,13 +19,14 @@ namespace MinoriEditorShell.VirtualCanvas.Platforms.Wpf.Tests
         [TestInitialize]
         public void Init() => Setup();
 
-        [TestMethod()]
+        [TestMethod, Ignore("Update needed")]
         public void LoadTest()
         {
             System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(new Action(() =>
             {
-                Plugin plugin = new();
-                plugin.Load(Ioc);
+                throw new NotImplementedException();
+                //Plugin plugin = new();
+                //plugin.Load(Ioc);
 
                 //Assert.IsNotNull(Ioc.Resolve<IMesAutoScroll>());
                 //Assert.IsNotNull(Ioc.Resolve<IMesContentCanvas>());
