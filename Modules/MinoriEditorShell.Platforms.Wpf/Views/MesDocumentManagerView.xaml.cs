@@ -1,7 +1,9 @@
 using AvalonDock.Controls;
+using Microsoft.Extensions.DependencyInjection;
 using MinoriEditorShell.Services;
 using MinoriEditorShell.ViewModels;
 using MvvmCross;
+using MvvmCross.Hosting;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,13 +14,14 @@ namespace MinoriEditorShell.Platforms.Wpf.Views
 {
     public partial class MesDocumentManagerView : IMesDocumentManagerView
     {
-        public MesDocumentManagerView(IMesDocumentManager mesDocumentManager)
+        public MesDocumentManagerView()
         {
             InitializeComponent();
 
             try
             {
-                IMesDocumentManager manager = mesDocumentManager; // Mvx.IoCProvider.Resolve<IMesDocumentManager>();
+                // Get the IMesDocumentManager from the MvxHost's service provider, is there a better way to get this service?
+                IMesDocumentManager manager = MvxHost.Current?.Services.GetRequiredService<IMesDocumentManager>();
                 manager.ManagerView = this;
                 DataContext = manager;
             }
