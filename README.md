@@ -19,11 +19,13 @@ Dual-Licensed with either
 
 * dotnet v10 or greater is needed to be compatible with dependencies.
 * If upgrading from v1, see MvvmCross migration document [Upgrade to MvvmCross v11](https://www.mvvmcross.com/documentation/upgrading/upgrade-to-mvvmcross-11?scroll=1968)
+* Use `MesWpfHostBuilder` in place of `MvxWpfHostBuilder`
+  - Presenter replacement extensions not currently implemented
 * If view does not showing add `[MvxContentPresentation]` for MesDocuments or Main Content view .i.e. MainView.
 * Add`[MvxWindowPresentation]` for windows.
 * If using logging you only need `ILoggerFactory`, otherwise return null.
 
-## Breaking Changes (For Develop pre-release
+## Breaking Changes (For Develop pre-release)
 
 The goal is to minimize the main library into a more concise library. Thus the following changes will/have been made.
 * Command interface was moved to MinoriEditorShell.Command -- This is currently un-tested and no nuget yet.

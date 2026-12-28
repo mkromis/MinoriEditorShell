@@ -24,6 +24,6 @@
         </StackPanel>
 
         <!--<ContentControl DockPanel.Dock="Bottom" cal:View.Model="{Binding StatusBar}" IsTabStop="False" />-->
-        <mes:MesDocumentManagerView />
+        <!-- <mes:MesDocumentManagerView /> -->
     </DockPanel>
 </mvx:MvxWpfView>

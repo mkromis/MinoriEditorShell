@@ -1,15 +1,11 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using MvvmCross.Core;
-using MvvmCross.DependencyInjection;
-using MvvmCross.Navigation;
+using MinoriEditorShell.Platforms.Wpf.Hosting;
 using MvvmCross.Platforms.Wpf.Hosting;
 using MvvmCross.Platforms.Wpf.Views;
 using MvvmCross.Plugin.Messenger;
-using MvvmCross.Plugin.ResxLocalization;
 using SimpleDemo.Core.Services;
 using SimpleDemo.Core.ViewModels;
-using SimpleDemo.Wpf.Views;
 using System.Windows;
 
 namespace SimpleDemo.Wpf
@@ -20,16 +16,17 @@ namespace SimpleDemo.Wpf
         {
             base.OnStartup(e);
             MainWindow mainWindow = new();
-            MvxWpfHostBuilder.CreateBuilder(mainWindow)
-                .UseNavigationService<MvxNavigationService>()
+            MesWpfHostBuilder.CreateBuilder(mainWindow)
                 .StartWith<MainViewModel>(o => o.AddViewAssembly(typeof(App).Assembly))
                 .ConfigureServices(services => services
                     .AddTransient<ICalculationService, CalculationService>()
+                    
+                    // Add logging
                     .AddLogging(log => log
                         .SetMinimumLevel(0)
                         .AddDebug()
                         )
-                    .AddMvxViewModels(typeof(MainViewModel).Assembly)
+                    // Add MvvmCross plugins
                     .AddMvxBindings()
                     .AddMvxMessenger()
                 )

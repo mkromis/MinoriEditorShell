@@ -16,7 +16,7 @@ namespace MinoriEditorShell.Platforms.Wpf.Presenters
     /// <summary>
     /// Main presenter that allows document and tools to naviage to MesDocumentController
     /// </summary>
-    public class MesWpfPresenter : MvxWpfViewPresenter
+    public class MesWpfPresenter : MvxWpfViewPresenter, IMvxWpfViewPresenter
     {
         private readonly ILogger<MesWpfPresenter> _log;
 

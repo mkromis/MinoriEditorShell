@@ -14,9 +14,8 @@ namespace MinoriEditorShell.Helpers
         /// Try to instantiate all non-abstract classes
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param name="_"></param>
-        /// <returns></returns>
-        public static IEnumerable<T> GetAll<T>() where T : class
+        /// <returns>Returns a concrete array of type T</returns>
+        public static T[] GetAll<T>() where T : class
         {
             // Setup results
             List<T> results = [];
@@ -33,7 +32,7 @@ namespace MinoriEditorShell.Helpers
                     results.Add((T)Activator.CreateInstance(type));
                 }
             }
-            return results;
+            return [..results];
         }
     }
 }

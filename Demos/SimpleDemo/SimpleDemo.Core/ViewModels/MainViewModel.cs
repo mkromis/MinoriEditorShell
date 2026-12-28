@@ -22,7 +22,7 @@ namespace SimpleDemo.Core.ViewModels
         }
 
         public IMvxNavigationService NavigationService { get; }
-        public ICommand SettingsCommand => throw new NotImplementedException(); //Mvx.IoCProvider.Resolve<IMesSettingsManager>().ShowCommand;
+        public ICommand SettingsCommand => null; // throw new NotImplementedException(); //Mvx.IoCProvider.Resolve<IMesSettingsManager>().ShowCommand;
         public ICommand TipCalcCommand => new MvxCommand(() => NavigationService.Navigate<TipViewModel>());
     }
 }
