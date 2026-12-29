@@ -29,7 +29,7 @@ public class MesWpfHostBuilder : MvxHostBuilder
 
     private void Initialize(Window mainWindow)
     {
-        UsePresenter<MesWpfPresenter>();
+        UsePresenter<MesWpfViewPresenter>();
         UseViewDispatcher<MvxWpfViewDispatcher>();
 
         // Mes checks
@@ -44,7 +44,7 @@ public class MesWpfHostBuilder : MvxHostBuilder
 
         // This should be the main content control of the main window, where views will be displayed.
         Services.AddSingleton<ContentControl>(_ => (ContentControl)mainWindow);
-        Services.AddSingleton<IMvxWpfViewPresenter, MvxWpfViewPresenter>();
+        Services.AddSingleton<IMvxWpfViewPresenter, MesWpfViewPresenter>();
 
         // Aliases
         Services.AddSingleton<IMvxMainThreadAsyncDispatcher>(sp => sp.GetRequiredService<IMvxViewDispatcher>());
