@@ -1,16 +1,12 @@
 ﻿using MvvmCross.Platforms.Wpf.Presenters.Attributes;
-using MvvmCross.Platforms.Wpf.Views;
-using MvvmCross.ViewModels;
-using SimpleDemo.Core.ViewModels;
 
-namespace SimpleDemo.Wpf.Views
+namespace SimpleDemo.Wpf.Views;
+
+[MvxContentPresentation]
+public partial class TipView
 {
-    [MvxContentPresentation]
-    public partial class TipView
+    public TipView()
     {
-        public TipView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }
