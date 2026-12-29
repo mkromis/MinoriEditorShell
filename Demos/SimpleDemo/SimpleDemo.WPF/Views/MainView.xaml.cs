@@ -9,8 +9,5 @@ namespace SimpleDemo.Wpf.Views;
 [MvxContentPresentation]
 public partial class MainView : MvxWpfView
 {
-    public MainView()
-    {
-        InitializeComponent();
-    }
+    public MainView() => InitializeComponent();
 }

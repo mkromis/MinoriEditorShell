@@ -8,8 +8,5 @@ namespace SimpleDemo.Wpf;
 /// </summary>
 public partial class MainWindow : MvxWindow
 {
-    public MainWindow()
-    {
-        InitializeComponent();
-    }
+    public MainWindow() => InitializeComponent();
 }

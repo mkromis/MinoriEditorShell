@@ -5,8 +5,5 @@ namespace SimpleDemo.Wpf.Views;
 [MvxContentPresentation]
 public partial class TipView
 {
-    public TipView()
-    {
-        InitializeComponent();
-    }
+    public TipView() => InitializeComponent();
 }
