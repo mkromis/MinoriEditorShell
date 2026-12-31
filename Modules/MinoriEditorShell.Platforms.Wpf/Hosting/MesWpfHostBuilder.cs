@@ -70,7 +70,7 @@ public class MesWpfHostBuilder : MvxHostBuilder
 
             Type[] allTypes = [.. AppDomain.CurrentDomain.GetAssemblies().SelectMany(assembly => assembly.GetTypes())];
             Type[] viewmodels = [.. allTypes.Where(x => x.IsSubclassOf(typeof(MvxViewModel)))];
-            Type[] views = [.. allTypes.Where(x => x.IsSubclassOf(typeof(MvxWpfView)) && !x.IsSubclassOf(typeof(IMvxWindow)))];
+            Type[] views = [.. allTypes.Where(x => x.IsSubclassOf(typeof(MvxWpfView)) || x.IsSubclassOf(typeof(Window)) /*&& !x.IsSubclassOf(typeof(IMvxWindow))*/)];
 
             foreach (Type viewModel in viewmodels)
             {

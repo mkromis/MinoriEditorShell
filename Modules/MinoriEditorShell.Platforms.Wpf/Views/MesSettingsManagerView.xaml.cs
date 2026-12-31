@@ -7,9 +7,9 @@ namespace MinoriEditorShell.Platforms.Wpf.Views;
 /// Interaction logic for SettingsView.xaml
 /// </summary>
 [MvxWindowPresentation]
-public partial class MesSettingsView
+public partial class MesSettingsManagerView
 {
-    public MesSettingsView()
+    public MesSettingsManagerView()
     {
         InitializeComponent();
         Owner = Application.Current.MainWindow;

@@ -20,6 +20,7 @@
             </Menu>
             <ToolBar>
                 <Button Content="TipCalc" Command="{Binding TipCalcCommand}" />
+                <Button Content="Settings" Command="{Binding SettingsCommand}" />
             </ToolBar>
         </StackPanel>
 

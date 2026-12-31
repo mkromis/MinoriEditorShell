@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using MinoriEditorShell.DataClasses;
 using MinoriEditorShell.Helpers;
 using MinoriEditorShell.Properties;
@@ -14,17 +15,18 @@ using System.Windows.Input;
 
 namespace MinoriEditorShell.ViewModels;
 
-public class MesSettingsManagerViewModel : MvxViewModel, IMesSettingsManager
+public class MesSettingsManagerViewModel : MvxNavigationViewModel, IMesSettingsManager
 {
     private MesSettingsTreeItem _selectedPage;
     private IEnumerable<IMesSettings> _settingsEditors;
+    private readonly ILogger<MesSettingsManagerViewModel> _logger;
     private readonly IMvxViewsContainer _viewContainer;
     private string displayName;
 
-    public MesSettingsManagerViewModel(IMvxNavigationService navigationService, IMvxViewsContainer viewsContainer)
+    public MesSettingsManagerViewModel(ILoggerFactory logFactory, IMvxNavigationService navigationService, IMvxViewsContainer viewsContainer) : base(logFactory, navigationService)
     {
+        _logger = logFactory.CreateLogger<MesSettingsManagerViewModel>();
         _viewContainer = viewsContainer;
-        NavigationService = navigationService;
         DisplayName = Resources.SettingsDisplayName;
     }
 
@@ -45,10 +47,8 @@ public class MesSettingsManagerViewModel : MvxViewModel, IMesSettingsManager
 
     public IMvxCommand ShowCommand => new MvxCommand(() =>
     {
-        //NavigationService.Navigate(_settingsManager);
+        NavigationService.Navigate(this);
     });
-
-    private IMvxNavigationService NavigationService { get; }
 
     public override async Task Initialize()
     {

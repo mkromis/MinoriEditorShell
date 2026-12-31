@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 
@@ -29,7 +30,8 @@ public static class TypeHelper
 
             foreach (Type type in hasFlags)
             {
-                results.Add((T)Activator.CreateInstance(type));
+                Debug.WriteLine($"TypeHelper: Found type {type.FullName} in assembly {assembly.FullName}");
+                //results.Add((T)Activator.CreateInstance(type));
             }
         }
         return [..results];
