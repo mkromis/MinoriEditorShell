@@ -1,21 +1,20 @@
 using MvvmCross.Views;
 using System;
 
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+/// <summary>
+/// Document interface
+/// </summary>
+public interface IMesDocument : IMesLayoutItem
 {
     /// <summary>
-    /// Document interface
+    /// View attached to view model
     /// </summary>
-    public interface IMesDocument : IMesLayoutItem
-    {
-        /// <summary>
-        /// View attached to view model
-        /// </summary>
-        IMvxView View { get; set; }
+    IMvxView View { get; set; }
 
-        /// <summary>
-        /// Determines
-        /// </summary>
-        bool CanClose { get; }
-    }
+    /// <summary>
+    /// Determines
+    /// </summary>
+    bool CanClose { get; }
 }

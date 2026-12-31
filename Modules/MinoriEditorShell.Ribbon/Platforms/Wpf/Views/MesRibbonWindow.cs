@@ -8,81 +8,80 @@ using System;
 using System.Windows;
 using System.Windows.Markup;
 
-namespace MinoriEditorShell.Ribbon.Platforms.Wpf.Views
+namespace MinoriEditorShell.Ribbon.Platforms.Wpf.Views;
+
+public class MesRibbonWindow : MesWindow, IMvxWindow, IMvxWpfView, IRibbonWindow
 {
-    public class MesRibbonWindow : MesWindow, IMvxWindow, IMvxWpfView, IRibbonWindow
+    #region TitelBar
+
+    /// <summary>
+    /// Gets ribbon titlebar
+    /// </summary>
+    public RibbonTitleBar TitleBar
     {
-        #region TitelBar
+        get => (RibbonTitleBar)GetValue(TitleBarProperty);
+        private set => SetValue(TitleBarPropertyKey, value);
+    }
 
-        /// <summary>
-        /// Gets ribbon titlebar
-        /// </summary>
-        public RibbonTitleBar TitleBar
+    // ReSharper disable once InconsistentNaming
+    private static readonly DependencyPropertyKey TitleBarPropertyKey =
+        DependencyProperty.RegisterReadOnly(nameof(TitleBar), typeof(RibbonTitleBar), typeof(MesRibbonWindow), new PropertyMetadata());
+
+    /// <summary>
+    /// <see cref="DependencyProperty"/> for <see cref="TitleBar"/>.
+    /// </summary>
+    public static readonly DependencyProperty TitleBarProperty = TitleBarPropertyKey.DependencyProperty;
+
+    #endregion TitelBar
+
+    public MesRibbonWindow() : base()
+    {
+        Loaded += MesRibbonWindow_Loaded;
+        Initialized += MesRibbonWindow_Initialized;
+    }
+
+    private void MesRibbonWindow_Initialized(object sender, EventArgs e)
+    {
+        if (this == Application.Current.MainWindow)
         {
-            get => (RibbonTitleBar)GetValue(TitleBarProperty);
-            private set => SetValue(TitleBarPropertyKey, value);
-        }
+            // Apply tempate if we are window. We invalidate later for rendering.
+            string template =
+                "<DataTemplate " +
+                " xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"" +
+                " xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\"" +
+                " xmlns:fluent=\"urn:fluent-ribbon\">" +
+                "<fluent:RibbonTitleBar x:Name = \"ribbonTitleBar\" Header =\"{Binding RelativeSource={RelativeSource Mode=FindAncestor, " +
+                " AncestorType={x:Type Window}}, Path=Title}\" /> " +
+                "</DataTemplate> ";
 
-        // ReSharper disable once InconsistentNaming
-        private static readonly DependencyPropertyKey TitleBarPropertyKey =
-            DependencyProperty.RegisterReadOnly(nameof(TitleBar), typeof(RibbonTitleBar), typeof(MesRibbonWindow), new PropertyMetadata());
-
-        /// <summary>
-        /// <see cref="DependencyProperty"/> for <see cref="TitleBar"/>.
-        /// </summary>
-        public static readonly DependencyProperty TitleBarProperty = TitleBarPropertyKey.DependencyProperty;
-
-        #endregion TitelBar
-
-        public MesRibbonWindow() : base()
-        {
-            Loaded += MesRibbonWindow_Loaded;
-            Initialized += MesRibbonWindow_Initialized;
-        }
-
-        private void MesRibbonWindow_Initialized(object sender, EventArgs e)
-        {
-            if (this == Application.Current.MainWindow)
-            {
-                // Apply tempate if we are window. We invalidate later for rendering.
-                string template =
-                    "<DataTemplate " +
-                    " xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"" +
-                    " xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\"" +
-                    " xmlns:fluent=\"urn:fluent-ribbon\">" +
-                    "<fluent:RibbonTitleBar x:Name = \"ribbonTitleBar\" Header =\"{Binding RelativeSource={RelativeSource Mode=FindAncestor, " +
-                    " AncestorType={x:Type Window}}, Path=Title}\" /> " +
-                    "</DataTemplate> ";
-
-                TitleTemplate = (DataTemplate)XamlReader.Parse(template);
-            }
-        }
-
-        /// <summary>
-        /// Initial Metro setup
-        /// </summary>
-        /// <seealso cref="https://fluentribbon.github.io/documentation/interop_with_MahApps.Metro"/>
-        /// <seealso cref="https://stackoverflow.com/questions/5755455/how-to-set-control-template-in-code"/>
-        private void MesRibbonWindow_Loaded(object sender, RoutedEventArgs e)
-        {
-            // Finding title must be done after init, (Time to render?)
-            TitleBar = this.FindChild<RibbonTitleBar>("ribbonTitleBar");
-            TitleBar?.InvalidateArrange();
-            TitleBar?.UpdateLayout();
+            TitleTemplate = (DataTemplate)XamlReader.Parse(template);
         }
     }
 
-    public class MesRibbonWindow<TViewModel> : MesRibbonWindow, IMvxWpfView<TViewModel> where TViewModel : class, IMvxViewModel
+    /// <summary>
+    /// Initial Metro setup
+    /// </summary>
+    /// <seealso cref="https://fluentribbon.github.io/documentation/interop_with_MahApps.Metro"/>
+    /// <seealso cref="https://stackoverflow.com/questions/5755455/how-to-set-control-template-in-code"/>
+    private void MesRibbonWindow_Loaded(object sender, RoutedEventArgs e)
     {
-        public new TViewModel ViewModel
-        {
-            get => (TViewModel)base.ViewModel;
-            set => base.ViewModel = value;
-        }
+        // Finding title must be done after init, (Time to render?)
+        TitleBar = this.FindChild<RibbonTitleBar>("ribbonTitleBar");
+        TitleBar?.InvalidateArrange();
+        TitleBar?.UpdateLayout();
+    }
+}
 
-        public MvxFluentBindingDescriptionSet<IMvxWpfView<TViewModel>, TViewModel> CreateBindingSet()
-        {
-            return this.CreateBindingSet<IMvxWpfView<TViewModel>, TViewModel>();
-        }
+public class MesRibbonWindow<TViewModel> : MesRibbonWindow, IMvxWpfView<TViewModel> where TViewModel : class, IMvxViewModel
+{
+    public new TViewModel ViewModel
+    {
+        get => (TViewModel)base.ViewModel;
+        set => base.ViewModel = value;
+    }
+
+    public MvxFluentBindingDescriptionSet<IMvxWpfView<TViewModel>, TViewModel> CreateBindingSet()
+    {
+        return this.CreateBindingSet<IMvxWpfView<TViewModel>, TViewModel>();
     }
 }

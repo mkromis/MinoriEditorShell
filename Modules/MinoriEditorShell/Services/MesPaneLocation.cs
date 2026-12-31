@@ -1,9 +1,8 @@
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+public enum MesPaneLocation
 {
-    public enum MesPaneLocation
-    {
-        Left,
-        Right,
-        Bottom
-    }
+    Left,
+    Right,
+    Bottom
 }

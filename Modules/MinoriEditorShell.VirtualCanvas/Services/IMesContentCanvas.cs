@@ -1,17 +1,16 @@
 ﻿using System.Drawing;
 
-namespace MinoriEditorShell.VirtualCanvas.Services
+namespace MinoriEditorShell.VirtualCanvas.Services;
+
+/// <summary>
+/// This is used for multi-platform purpose.
+/// This assists in rendering native controll within netstandard.
+/// </summary>
+public interface IMesContentCanvas
 {
     /// <summary>
-    /// This is used for multi-platform purpose.
-    /// This assists in rendering native controll within netstandard.
+    /// Sets the background color of the canvas object
     /// </summary>
-    public interface IMesContentCanvas
-    {
-        /// <summary>
-        /// Sets the background color of the canvas object
-        /// </summary>
-        /// <param name="color"></param>
-        void SetCanvasBackgroundColor(Color color);
-    }
+    /// <param name="color"></param>
+    void SetCanvasBackgroundColor(Color color);
 }

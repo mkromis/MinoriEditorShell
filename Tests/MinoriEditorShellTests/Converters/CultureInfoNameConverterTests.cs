@@ -6,27 +6,26 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace MinoriEditorShell.ConvertersTests
+namespace MinoriEditorShell.ConvertersTests;
+
+[TestClass]
+public class CultureInfoNameConverterTests : MvxIoCSupportingTest
 {
-    [TestClass]
-    public class CultureInfoNameConverterTests : MvxIoCSupportingTest
+    [TestMethod, Ignore("Need Finished")]
+    public void ConvertBackFailTest()
     {
-        [TestMethod, Ignore("Need Finished")]
-        public void ConvertBackFailTest()
-        {
-            Setup();
+        Setup();
 
-            CultureInfoNameConverter converter = new();
-            Assert.ThrowsExactly<NotSupportedException>(() => 
-                converter.ConvertBack(new object(), typeof(object), new object(), CultureInfo.CurrentCulture));
-        }
+        CultureInfoNameConverter converter = new();
+        Assert.ThrowsExactly<NotSupportedException>(() => 
+            converter.ConvertBack(new object(), typeof(object), new object(), CultureInfo.CurrentCulture));
+    }
 
-        [TestMethod, Ignore("Need Finished")]
-        public void SystemTest()
-        {
-            Setup();
+    [TestMethod, Ignore("Need Finished")]
+    public void SystemTest()
+    {
+        Setup();
 
-            CultureInfoNameConverter converter = new();
-        }
+        CultureInfoNameConverter converter = new();
     }
 }

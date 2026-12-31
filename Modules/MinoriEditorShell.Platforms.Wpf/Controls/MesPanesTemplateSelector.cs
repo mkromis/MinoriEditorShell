@@ -2,26 +2,25 @@ using MinoriEditorShell.Services;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace MinoriEditorShell.Platforms.Wpf.Controls
+namespace MinoriEditorShell.Platforms.Wpf.Controls;
+
+public class MesPanesTemplateSelector : DataTemplateSelector
 {
-    public class MesPanesTemplateSelector : DataTemplateSelector
+    public DataTemplate ToolTemplate { get; set; }
+    public DataTemplate DocumentTemplate { get; set; }
+
+    public override DataTemplate SelectTemplate(object item, DependencyObject container)
     {
-        public DataTemplate ToolTemplate { get; set; }
-        public DataTemplate DocumentTemplate { get; set; }
-
-        public override DataTemplate SelectTemplate(object item, DependencyObject container)
+        switch (item)
         {
-            switch (item)
-            {
-                case IMesTool _:
-                    return ToolTemplate;
+            case IMesTool _:
+                return ToolTemplate;
 
-                case IMesDocument _:
-                    return DocumentTemplate;
+            case IMesDocument _:
+                return DocumentTemplate;
 
-                default:
-                    return base.SelectTemplate(item, container);
-            }
+            default:
+                return base.SelectTemplate(item, container);
         }
     }
 }

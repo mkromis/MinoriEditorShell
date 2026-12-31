@@ -1,10 +1,9 @@
 using System;
 
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+public interface IMesWindow
 {
-    public interface IMesWindow
-    {
-        string DisplayName { get; set; }
-        string Title { get; set; }
-    }
+    string DisplayName { get; set; }
+    string Title { get; set; }
 }

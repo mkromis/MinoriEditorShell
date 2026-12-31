@@ -1,7 +1,6 @@
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+internal interface IMesExecutableItem
 {
-    internal interface IMesExecutableItem
-    {
-        void RaiseCanExecuteChanged();
-    }
+    void RaiseCanExecuteChanged();
 }

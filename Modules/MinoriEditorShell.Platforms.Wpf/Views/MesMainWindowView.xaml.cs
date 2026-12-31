@@ -1,10 +1,9 @@
-﻿namespace MinoriEditorShell.Platforms.Wpf.Views
+﻿namespace MinoriEditorShell.Platforms.Wpf.Views;
+
+public partial class MesMainWindowView
 {
-    public partial class MesMainWindowView
+    public MesMainWindowView()
     {
-        public MesMainWindowView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }

@@ -1,48 +1,47 @@
 using MinoriEditorShell.Services;
 using System;
 
-namespace MinoriEditorShell.Results
+namespace MinoriEditorShell.Results;
+
+public class MesShowDialogResult<TWindow> : MesOpenResultBase<TWindow>
+    where TWindow : IMesWindow
 {
-    public class MesShowDialogResult<TWindow> : MesOpenResultBase<TWindow>
-        where TWindow : IMesWindow
-    {
 #warning Get TWindow
-        private readonly Func<TWindow> _windowLocator = null; //() => IoC.Get<TWindow>();
+    private readonly Func<TWindow> _windowLocator = null; //() => IoC.Get<TWindow>();
 
-        public MesShowDialogResult()
-        {
-        }
+    public MesShowDialogResult()
+    {
+    }
 
-        public MesShowDialogResult(TWindow window)
-        {
-            _windowLocator = () => window;
-        }
+    public MesShowDialogResult(TWindow window)
+    {
+        _windowLocator = () => window;
+    }
 
 #warning IWindowManger
-        //[Import]
-        //public IWindowManager WindowManager { get; set; }
+    //[Import]
+    //public IWindowManager WindowManager { get; set; }
 
 #warning Coroutine
 
-        public override void Execute(/*CoroutineExecutionContext*/object context)
-        {
-            throw new NotImplementedException();
+    public override void Execute(/*CoroutineExecutionContext*/object context)
+    {
+        throw new NotImplementedException();
 #if false
-            TWindow window = _windowLocator();
+        TWindow window = _windowLocator();
 
-            if (_setData != null)
-                _setData(window);
+        if (_setData != null)
+            _setData(window);
 
-            if (_onConfigure != null)
-                _onConfigure(window);
+        if (_onConfigure != null)
+            _onConfigure(window);
 
-            bool result = WindowManager.ShowDialog(window).GetValueOrDefault();
+        bool result = WindowManager.ShowDialog(window).GetValueOrDefault();
 
-            if (_onShutDown != null)
-                _onShutDown(window);
+        if (_onShutDown != null)
+            _onShutDown(window);
 
-            OnCompleted(null, !result);
+        OnCompleted(null, !result);
 #endif
-        }
     }
 }

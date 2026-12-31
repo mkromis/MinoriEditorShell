@@ -1,13 +1,12 @@
 ﻿using MinoriDemo.Core.Modules.VirtualCanvas.Models;
 using MinoriEditorShell.VirtualCanvas.Services;
 
-namespace MinoriDemo.Core.Modules.VirtualCanvas.Extensions
+namespace MinoriDemo.Core.Modules.VirtualCanvas.Extensions;
+
+public static class QuadTreeExtension
 {
-    public static class QuadTreeExtension
+    public static void Dump<T>(this IMesQuadTree<T> source, LogWriter w) where T : class
     {
-        public static void Dump<T>(this IMesQuadTree<T> source, LogWriter w) where T : class
-        {
-            source.Root?.Dump(w);
-        }
+        source.Root?.Dump(w);
     }
 }

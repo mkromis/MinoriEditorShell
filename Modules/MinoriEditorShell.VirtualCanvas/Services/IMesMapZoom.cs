@@ -1,16 +1,15 @@
 ﻿using System;
 using System.Drawing;
 
-namespace MinoriEditorShell.VirtualCanvas.Services
+namespace MinoriEditorShell.VirtualCanvas.Services;
+
+public interface IMesMapZoom
 {
-    public interface IMesMapZoom
-    {
-        event EventHandler<double> ValueChanged;
+    event EventHandler<double> ValueChanged;
 
-        double Value { get; set; }
+    double Value { get; set; }
 
-        void ZoomToRect(RectangleF rectangle);
+    void ZoomToRect(RectangleF rectangle);
 
-        void ResetTranslate();
-    }
+    void ResetTranslate();
 }

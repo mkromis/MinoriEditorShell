@@ -1,18 +1,17 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+public interface IMesEditorProvider
 {
-    public interface IMesEditorProvider
-    {
-        IEnumerable<MesEditorFileType> FileTypes { get; }
+    IEnumerable<MesEditorFileType> FileTypes { get; }
 
-        bool Handles(string path);
+    bool Handles(string path);
 
-        IMesDocument Create();
+    IMesDocument Create();
 
-        Task New(IMesDocument document, string name);
+    Task New(IMesDocument document, string name);
 
-        Task Open(IMesDocument document, string path);
-    }
+    Task Open(IMesDocument document, string path);
 }

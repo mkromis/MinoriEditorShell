@@ -1,12 +1,11 @@
 ﻿using MinoriEditorShell.Services;
 
-namespace MinoriDemo.Core.ViewModels
+namespace MinoriDemo.Core.ViewModels;
+
+internal class ThemeEditorViewModel : MesDocument
 {
-    internal class ThemeEditorViewModel : MesDocument
+    public ThemeEditorViewModel()
     {
-        public ThemeEditorViewModel()
-        {
-            DisplayName = "Theme Editor";
-        }
+        DisplayName = "Theme Editor";
     }
 }

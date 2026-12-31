@@ -1,20 +1,19 @@
 using System;
 
-namespace MinoriEditorShell.Platforms.Wpf.Themes
+namespace MinoriEditorShell.Platforms.Wpf.Themes;
+
+/// <summary>
+/// Dark theme definition
+/// </summary>
+public class MesDarkTheme : MesThemeBase
 {
     /// <summary>
-    /// Dark theme definition
+    /// Name of dark theme
     /// </summary>
-    public class MesDarkTheme : MesThemeBase
-    {
-        /// <summary>
-        /// Name of dark theme
-        /// </summary>
-        public override string Name => Properties.Resources.ThemeDarkName;
+    public override string Name => Properties.Resources.ThemeDarkName;
 
-        /// <summary>
-        /// Constructor for theme
-        /// </summary>
-        public MesDarkTheme() => Add(new Uri("pack://application:,,,/MinoriEditorShell.Platforms.Wpf;component/Themes/DarkTheme.xaml"));
-    }
+    /// <summary>
+    /// Constructor for theme
+    /// </summary>
+    public MesDarkTheme() => Add(new Uri("pack://application:,,,/MinoriEditorShell.Platforms.Wpf;component/Themes/DarkTheme.xaml"));
 }

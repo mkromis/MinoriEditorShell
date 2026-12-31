@@ -1,23 +1,22 @@
 using System.Windows;
 using System.Windows.Media;
 
-namespace MinoriEditorShell.Platforms.Wpf.Controls
+namespace MinoriEditorShell.Platforms.Wpf.Controls;
+
+public static class MesVisualTreeUtility
 {
-    public static class MesVisualTreeUtility
+    public static T FindParent<T>(DependencyObject child)
+        where T : DependencyObject
     {
-        public static T FindParent<T>(DependencyObject child)
-            where T : DependencyObject
-        {
-            var parentObject = VisualTreeHelper.GetParent(child);
+        var parentObject = VisualTreeHelper.GetParent(child);
 
-            if (parentObject == null)
-                return null;
+        if (parentObject == null)
+            return null;
 
-            var parent = parentObject as T;
-            if (parent != null)
-                return parent;
+        var parent = parentObject as T;
+        if (parent != null)
+            return parent;
 
-            return FindParent<T>(parentObject);
-        }
+        return FindParent<T>(parentObject);
     }
 }

@@ -16,13 +16,12 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 
-namespace MinoriEditorShell.Platforms.Wpf.Converters
-{
-    public class NullObjectToVisibiltyConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
-            (value == null) ? Visibility.Collapsed : Visibility.Visible;
+namespace MinoriEditorShell.Platforms.Wpf.Converters;
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => null;
-    }
+public class NullObjectToVisibiltyConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+        (value == null) ? Visibility.Collapsed : Visibility.Visible;
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => null;
 }

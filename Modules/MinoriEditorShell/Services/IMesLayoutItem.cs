@@ -3,20 +3,19 @@ using System;
 using System.IO;
 using System.Windows.Input;
 
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+public interface IMesLayoutItem : IMvxViewModel
 {
-    public interface IMesLayoutItem : IMvxViewModel
-    {
-        Guid Id { get; }
-        string ContentId { get; }
-        ICommand CloseCommand { get; }
-        string DisplayName { get; }
-        Uri IconSource { get; }
-        bool IsSelected { get; set; }
-        bool ShouldReopenOnStart { get; }
+    Guid Id { get; }
+    string ContentId { get; }
+    ICommand CloseCommand { get; }
+    string DisplayName { get; }
+    Uri IconSource { get; }
+    bool IsSelected { get; set; }
+    bool ShouldReopenOnStart { get; }
 
-        void LoadState(BinaryReader reader);
+    void LoadState(BinaryReader reader);
 
-        void SaveState(BinaryWriter writer);
-    }
+    void SaveState(BinaryWriter writer);
 }

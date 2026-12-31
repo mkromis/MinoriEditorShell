@@ -1,20 +1,19 @@
 using System;
 
-namespace MinoriEditorShell.Platforms.Wpf.Themes
+namespace MinoriEditorShell.Platforms.Wpf.Themes;
+
+/// <summary>
+/// Blue Theme
+/// </summary>
+public class MesBlueTheme : MesThemeBase
 {
     /// <summary>
-    /// Blue Theme
+    /// Name of theme
     /// </summary>
-    public class MesBlueTheme : MesThemeBase
-    {
-        /// <summary>
-        /// Name of theme
-        /// </summary>
-        public override string Name => Properties.Resources.ThemeBlueName;
+    public override string Name => Properties.Resources.ThemeBlueName;
 
-        /// <summary>
-        /// Blue theme constructor
-        /// </summary>
-        public MesBlueTheme() : base() => Add(new Uri("pack://application:,,,/MinoriEditorShell.Platforms.Wpf;component/Themes/BlueTheme.xaml"));
-    }
+    /// <summary>
+    /// Blue theme constructor
+    /// </summary>
+    public MesBlueTheme() : base() => Add(new Uri("pack://application:,,,/MinoriEditorShell.Platforms.Wpf;component/Themes/BlueTheme.xaml"));
 }

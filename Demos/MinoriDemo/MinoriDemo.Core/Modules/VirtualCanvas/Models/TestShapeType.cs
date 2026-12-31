@@ -1,4 +1,3 @@
-﻿namespace MinoriDemo.Core.Modules.VirtualCanvas.Models
-{
-    public enum TestShapeType { Ellipse, Curve, Rectangle, Last };
-}
+﻿namespace MinoriDemo.Core.Modules.VirtualCanvas.Models;
+
+public enum TestShapeType { Ellipse, Curve, Rectangle, Last };

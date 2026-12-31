@@ -1,13 +1,12 @@
-﻿namespace MinoriEditorShell.Platforms.Wpf.Views
+﻿namespace MinoriEditorShell.Platforms.Wpf.Views;
+
+/// <summary>
+///     Interaction logic for MainMenuSettingsView.xaml
+/// </summary>
+public partial class MesGeneralSettingsView
 {
-    /// <summary>
-    ///     Interaction logic for MainMenuSettingsView.xaml
-    /// </summary>
-    public partial class MesGeneralSettingsView
+    public MesGeneralSettingsView()
     {
-        public MesGeneralSettingsView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }
