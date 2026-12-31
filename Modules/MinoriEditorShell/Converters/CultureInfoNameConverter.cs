@@ -7,7 +7,7 @@ namespace MinoriEditorShell.Converters
     /// <summary>
     /// Language converter from resources
     /// </summary>
-    public class CultureInfoNameConverter : MvxValueConverter<String, String>
+    public class CultureInfoNameConverter : MvxValueConverter<string, string>
     {
         /// <summary>
         /// Convert from resource file to xaml bindings
@@ -17,7 +17,7 @@ namespace MinoriEditorShell.Converters
         /// <param name="parameter"></param>
         /// <param name="culture"></param>
         /// <returns></returns>
-        protected override String Convert(String value, Type targetType, Object parameter, CultureInfo culture)
+        protected override string Convert(string value, Type targetType, object parameter, CultureInfo culture)
         {
             if (value == null)
             {
@@ -55,7 +55,7 @@ namespace MinoriEditorShell.Converters
         /// <param name="parameter"></param>
         /// <param name="culture"></param>
         /// <returns></returns>
-        protected override String ConvertBack(String value, Type targetType, Object parameter, CultureInfo culture)
+        protected override string ConvertBack(string value, Type targetType, object parameter, CultureInfo culture)
             => throw new NotSupportedException();
     }
 }

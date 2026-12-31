@@ -13,7 +13,7 @@ namespace MinoriEditorShell.ViewModels
         public event EventHandler ActiveDocumentChanged;
 
         public IMesDocumentManagerView ManagerView { get; set; }
-        private readonly Boolean _closing;
+        private readonly bool _closing;
 
         private IMesLayoutItem _activeItem;
 
@@ -35,7 +35,7 @@ namespace MinoriEditorShell.ViewModels
         public MvxObservableCollection<IMesTool> Tools { get; }
         public MvxObservableCollection<IMesDocument> Documents { get; }
 
-        public Boolean ShowFloatingWindowsInTaskbar
+        public bool ShowFloatingWindowsInTaskbar
         {
             get => _showFloatingWindowsInTaskbar;
             set
@@ -46,9 +46,9 @@ namespace MinoriEditorShell.ViewModels
             }
         }
 
-        public virtual String StateFile => @".\ApplicationState.bin";
+        public virtual string StateFile => @".\ApplicationState.bin";
 
-        public Boolean HasPersistedState => File.Exists(StateFile);
+        public bool HasPersistedState => File.Exists(StateFile);
 
         public IMesDocument SelectedDocument { get; private set; }
 

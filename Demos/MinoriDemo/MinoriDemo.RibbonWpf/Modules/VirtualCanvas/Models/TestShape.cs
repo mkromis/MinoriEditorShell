@@ -14,7 +14,7 @@ namespace MinoriDemo.RibbonWPF.Modules.VirtualCanvas.Models
     {
         private IMesVirtualCanvasControl _parent;
         private Typeface _typeface;
-        private Double _fontSize;
+        private double _fontSize;
         private System.Drawing.Color baseColor;
         private RectangleF _bounds;
         private TestShapeType _shape;
@@ -24,7 +24,7 @@ namespace MinoriDemo.RibbonWPF.Modules.VirtualCanvas.Models
 
         public event EventHandler BoundsChanged;
 
-        public String Label { get; set; }
+        public string Label { get; set; }
 
         public System.Drawing.Color BaseColor
         {
@@ -115,9 +115,9 @@ namespace MinoriDemo.RibbonWPF.Modules.VirtualCanvas.Models
             }
         }
 
-        public Object Visual { get; private set; }
+        public object Visual { get; private set; }
 
-        public Object CreateVisual(IMesVirtualCanvasControl parent)
+        public object CreateVisual(IMesVirtualCanvasControl parent)
         {
             if (Visual == null)
             {
@@ -131,7 +131,7 @@ namespace MinoriDemo.RibbonWPF.Modules.VirtualCanvas.Models
                                 StartPoint = _points[0]
                             };
                             g.Figures.Add(f);
-                            for (Int32 i = 0, n = _points.Length; i < n; i += 3)
+                            for (int i = 0, n = _points.Length; i < n; i += 3)
                             {
                                 BezierSegment s = new(_points[i], _points[i + 1], _points[i + 2], true);
                                 f.Segments.Add(s);
@@ -162,8 +162,8 @@ namespace MinoriDemo.RibbonWPF.Modules.VirtualCanvas.Models
                             c.Children.Add(e);
 
                             Size s = MeasureText(parent, Label);
-                            Double x = (_bounds.Width - s.Width) / 2;
-                            Double y = (_bounds.Height - s.Height) / 2;
+                            double x = (_bounds.Width - s.Width) / 2;
+                            double y = (_bounds.Height - s.Height) / 2;
 
                             TextBlock text = new()
                             {
@@ -206,8 +206,8 @@ namespace MinoriDemo.RibbonWPF.Modules.VirtualCanvas.Models
                                 _bounds = new RectangleF(
                                     Bounds.X + 10,
                                     Bounds.Y + 10,
-                                    (Single)b.Width,
-                                    (Single)b.Height);
+                                    (float)b.Width,
+                                    (float)b.Height);
                                 BoundsChanged?.Invoke(this, null);
                             };
                             b.Child = text;
@@ -229,7 +229,7 @@ namespace MinoriDemo.RibbonWPF.Modules.VirtualCanvas.Models
 
         public RectangleF Bounds => _bounds;
 
-        public Size MeasureText(IMesVirtualCanvasControl parent, String label)
+        public Size MeasureText(IMesVirtualCanvasControl parent, string label)
         {
             if (_parent != parent && parent is MinoriEditorShell.VirtualCanvas.Platforms.Wpf.Controls.MesVirtualCanvas control)
             {
@@ -237,7 +237,7 @@ namespace MinoriDemo.RibbonWPF.Modules.VirtualCanvas.Models
                 FontStyle fontStyle = (FontStyle)control.GetValue(TextBlock.FontStyleProperty);
                 FontWeight fontWeight = (FontWeight)control.GetValue(TextBlock.FontWeightProperty);
                 FontStretch fontStretch = (FontStretch)control.GetValue(TextBlock.FontStretchProperty);
-                _fontSize = (Double)control.GetValue(TextBlock.FontSizeProperty);
+                _fontSize = (double)control.GetValue(TextBlock.FontSizeProperty);
                 _typeface = new Typeface(fontFamily, fontStyle, fontWeight, fontStretch);
                 _parent = parent;
             }

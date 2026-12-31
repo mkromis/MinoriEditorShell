@@ -1,7 +1,6 @@
-namespace SimpleDemo.Core.Services
+namespace SimpleDemo.Core.Services;
+
+public interface ICalculationService
 {
-    public interface ICalculationService
-    {
-        double TipAmount(double subTotal, int generosity);
-    }
+    double TipAmount(double subTotal, int generosity);
 }

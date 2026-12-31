@@ -18,7 +18,7 @@ namespace MinoriEditorShell.ConvertersTests
 
             CultureInfoNameConverter converter = new();
             Assert.ThrowsExactly<NotSupportedException>(() => 
-                converter.ConvertBack(new Object(), typeof(Object), new Object(), CultureInfo.CurrentCulture));
+                converter.ConvertBack(new object(), typeof(object), new object(), CultureInfo.CurrentCulture));
         }
 
         [TestMethod, Ignore("Need Finished")]

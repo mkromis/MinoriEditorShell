@@ -41,7 +41,7 @@ public class MesWpfViewPresenter : MvxWpfViewPresenter, IMvxWpfViewPresenter
     /// <param name="attribute">The content presentation attribute.</param>
     /// <param name="request">The view model request.</param>
     /// <returns>A task that represents the asynchronous operation. The task result contains a boolean indicating whether the view was successfully shown.</returns>
-    protected override async Task<Boolean> ShowContentView(FrameworkElement element, MvxContentPresentationAttribute attribute, MvxViewModelRequest request)
+    protected override async Task<bool> ShowContentView(FrameworkElement element, MvxContentPresentationAttribute attribute, MvxViewModelRequest request)
     {
         // Everything that passes here should be a view
         IMvxView view = element as IMvxView;

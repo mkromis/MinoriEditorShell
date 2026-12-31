@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using MinoriEditorShell.Modules.Services;
 using MinoriEditorShell.Platforms.Wpf.Presenters;
-using MinoriEditorShell.Platforms.Wpf.ViewModels;
+using MinoriEditorShell.Platforms.Wpf.Services;
 using MinoriEditorShell.Services;
 using MinoriEditorShell.ViewModels;
 using MvvmCross.Base;
@@ -56,9 +56,10 @@ public class MesWpfHostBuilder : MvxHostBuilder
 
         // Custom MES services
         Services.AddSingleton<IMesDocumentManager, MesDocumentManagerViewModel>();
-        Services.AddSingleton<IMesStatusBar, MesStatusBarViewModel>();
         Services.AddSingleton<IMesLayoutItemStatePersister, MesLayoutItemStatePersister>();
+        Services.AddSingleton<IMesStatusBar, MesStatusBarViewModel>();
         Services.AddSingleton<IMesSettingsManager, MesSettingsManagerViewModel>();
+        Services.AddSingleton<IMesThemeManager, MesThemeManager>();
 
         // Here we need to register the Views and ViewModels, but has to be done after the ServiceProvider is built.
         // This is a lazy registration, where we will scan all assemblies for Views and ViewModels and register them in the container.

@@ -9,7 +9,6 @@
         <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
         <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
         <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/VS/Controls.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/AvalonDock.Themes.VS2013;component/BlueTheme.xaml" />
     </ResourceDictionary.MergedDictionaries>
     <!-- Begin SolidColorBrush Export -->
     <SolidColorBrush x:Key="MahApps.Brushes.Accent" Color="#CC0078D7"  options:Freeze="True" />
