@@ -161,7 +161,7 @@
             </fluent:RibbonTabItem>
         </fluent:Ribbon>
 
-        <mes:MesStatusBarView DockPanel.Dock="Bottom" />
-        <mes:MesDocumentManagerView />
+        <!-- <mes:MesStatusBarView DockPanel.Dock="Bottom" /> -->
+        <!-- <mes:MesDocumentManagerView /> -->
     </DockPanel>
 </views:MvxWpfView>

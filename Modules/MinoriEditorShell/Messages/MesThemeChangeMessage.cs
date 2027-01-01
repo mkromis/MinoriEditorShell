@@ -1,26 +1,25 @@
 ﻿using MvvmCross.Plugin.Messenger;
 using System;
 
-namespace MinoriEditorShell.Messages
+namespace MinoriEditorShell.Messages;
+
+/// <summary>
+/// Theme change message
+/// </summary>
+public class MesThemeChangeMessage : MvxMessage
 {
     /// <summary>
-    /// Theme change message
+    /// Theme message constructor
     /// </summary>
-    public class MesThemeChangeMessage : MvxMessage
+    /// <param name="sender"></param>
+    /// <param name="themeName"></param>
+    public MesThemeChangeMessage(object sender, string themeName) : base(sender)
     {
-        /// <summary>
-        /// Theme message constructor
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="themeName"></param>
-        public MesThemeChangeMessage(Object sender, String themeName) : base(sender)
-        {
-            ThemeName = themeName;
-        }
-
-        /// <summary>
-        /// Name of theme
-        /// </summary>
-        public String ThemeName { get; set; }
+        ThemeName = themeName;
     }
+
+    /// <summary>
+    /// Name of theme
+    /// </summary>
+    public string ThemeName { get; set; }
 }

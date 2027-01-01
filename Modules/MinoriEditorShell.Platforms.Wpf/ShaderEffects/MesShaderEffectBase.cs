@@ -1,18 +1,17 @@
 using System;
 using System.Windows.Media.Effects;
 
-namespace MinoriEditorShell.Platforms.Wpf.ShaderEffects
+namespace MinoriEditorShell.Platforms.Wpf.ShaderEffects;
+
+public class MesShaderEffectBase<T> : ShaderEffect, IDisposable
+    where T : MesShaderEffectBase<T>
 {
-    public class MesShaderEffectBase<T> : ShaderEffect, IDisposable
-        where T : MesShaderEffectBase<T>
-    {
-        [ThreadStatic]
-        private static PixelShader _shader;
+    [ThreadStatic]
+    private static PixelShader _shader;
 
-        private static PixelShader Shader => _shader ??= MesShaderEffectUtility.GetPixelShader(typeof(T).Name);
+    private static PixelShader Shader => _shader ??= MesShaderEffectUtility.GetPixelShader(typeof(T).Name);
 
-        protected MesShaderEffectBase() => PixelShader = Shader;
+    protected MesShaderEffectBase() => PixelShader = Shader;
 
-        void IDisposable.Dispose() => PixelShader = null;
-    }
+    void IDisposable.Dispose() => PixelShader = null;
 }

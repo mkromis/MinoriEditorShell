@@ -14,26 +14,25 @@
 using System;
 using System.Windows.Data;
 
-namespace MinoriEditorShell.Platforms.Wpf.Converters
+namespace MinoriEditorShell.Platforms.Wpf.Converters;
+
+public class BoolToInsertModeConverter : IValueConverter
 {
-    public class BoolToInsertModeConverter : IValueConverter
+    #region IValueConverter Members
+
+    public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
     {
-        #region IValueConverter Members
-
-        public Object Convert(Object value, Type targetType, Object parameter, System.Globalization.CultureInfo culture)
+        bool? actValue = value as bool?;
+        if (actValue == null)
         {
-            Boolean? actValue = value as Boolean?;
-            if (actValue == null)
-            {
-                return null;
-            }
-
-            return actValue == false ? "INS" : "OVR";
+            return null;
         }
 
-        public Object ConvertBack(Object value, Type targetType, Object parameter,
-                                  System.Globalization.CultureInfo culture) => throw new NotImplementedException();
-
-        #endregion IValueConverter Members
+        return actValue == false ? "INS" : "OVR";
     }
+
+    public object ConvertBack(object value, Type targetType, object parameter,
+                              System.Globalization.CultureInfo culture) => throw new NotImplementedException();
+
+    #endregion IValueConverter Members
 }

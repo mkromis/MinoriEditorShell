@@ -4,47 +4,46 @@ using System.ComponentModel;
 using System.IO;
 using System.Windows.Input;
 
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+public abstract class MesLayoutItemBase : MvxViewModel, IMesLayoutItem
 {
-    public abstract class MesLayoutItemBase : MvxViewModel, IMesLayoutItem
+    private bool _isSelected;
+
+    public abstract ICommand CloseCommand { get; }
+
+    [Browsable(false)]
+    public Guid Id { get; } = Guid.NewGuid();
+
+    [Browsable(false)]
+    public string ContentId => Id.ToString();
+
+    [Browsable(false)]
+    public virtual Uri IconSource => null;
+
+    private string _displayName;
+
+    public string DisplayName
     {
-        private bool _isSelected;
+        get => _displayName;
+        protected set => SetProperty(ref _displayName, value);
+    }
 
-        public abstract ICommand CloseCommand { get; }
+    [Browsable(false)]
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set => SetProperty(ref _isSelected, value);
+    }
 
-        [Browsable(false)]
-        public Guid Id { get; } = Guid.NewGuid();
+    [Browsable(false)]
+    public virtual bool ShouldReopenOnStart => false;
 
-        [Browsable(false)]
-        public string ContentId => Id.ToString();
+    public virtual void LoadState(BinaryReader reader)
+    {
+    }
 
-        [Browsable(false)]
-        public virtual Uri IconSource => null;
-
-        private String _displayName;
-
-        public String DisplayName
-        {
-            get => _displayName;
-            protected set => SetProperty(ref _displayName, value);
-        }
-
-        [Browsable(false)]
-        public bool IsSelected
-        {
-            get => _isSelected;
-            set => SetProperty(ref _isSelected, value);
-        }
-
-        [Browsable(false)]
-        public virtual bool ShouldReopenOnStart => false;
-
-        public virtual void LoadState(BinaryReader reader)
-        {
-        }
-
-        public virtual void SaveState(BinaryWriter writer)
-        {
-        }
+    public virtual void SaveState(BinaryWriter writer)
+    {
     }
 }

@@ -1,16 +1,15 @@
 using MvvmCross.Views;
 using System;
 
-namespace MinoriEditorShell.Services
-{
-    public interface IMesTool : IMesLayoutItem
-    {
-        MesPaneLocation PreferredLocation { get; }
-        Double PreferredWidth { get; }
-        Double PreferredHeight { get; }
-        IMvxView View { get; set; }
-        Boolean IsVisible { get; set; }
+namespace MinoriEditorShell.Services;
 
-        Boolean CanClose { get; }
-    }
+public interface IMesTool : IMesLayoutItem
+{
+    MesPaneLocation PreferredLocation { get; }
+    double PreferredWidth { get; }
+    double PreferredHeight { get; }
+    IMvxView View { get; set; }
+    bool IsVisible { get; set; }
+
+    bool CanClose { get; }
 }

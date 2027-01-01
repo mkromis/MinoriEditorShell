@@ -6,42 +6,41 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 using System.Windows.Resources;
 
-namespace MinoriEditorShell.Platforms.Wpf.Services
+namespace MinoriEditorShell.Platforms.Wpf.Services;
+
+[Export(typeof(IMesResourceManager))]
+public class MesResourceManager : IMesResourceManager
 {
-    [Export(typeof(IMesResourceManager))]
-    public class MesResourceManager : IMesResourceManager
+    public Stream GetStream(string relativeUri, string assemblyName)
     {
-        public Stream GetStream(String relativeUri, String assemblyName)
+        try
         {
-            try
-            {
-                StreamResourceInfo resource = Application.GetResourceStream(new Uri(assemblyName + ";component/" + relativeUri, UriKind.Relative))
-                    ?? Application.GetResourceStream(new Uri(relativeUri, UriKind.Relative));
+            StreamResourceInfo resource = Application.GetResourceStream(new Uri(assemblyName + ";component/" + relativeUri, UriKind.Relative))
+                ?? Application.GetResourceStream(new Uri(relativeUri, UriKind.Relative));
 
-                return resource?.Stream;
-            }
-            catch
-            {
-                return null;
-            }
+            return resource?.Stream;
         }
-
-        public BitmapImage GetBitmap(string relativeUri, string assemblyName)
+        catch
         {
-            Stream s = GetStream(relativeUri, assemblyName);
-            if (s == null) { return null; }
-
-            using (s)
-            {
-                BitmapImage bmp = new();
-                bmp.BeginInit();
-                bmp.StreamSource = s;
-                bmp.EndInit();
-                bmp.Freeze();
-                return bmp;
-            }
+            return null;
         }
-
-        public BitmapImage GetBitmap(string relativeUri) => GetBitmap(relativeUri, MesExtensionMethods.GetExecutingAssemblyName());
     }
+
+    public BitmapImage GetBitmap(string relativeUri, string assemblyName)
+    {
+        Stream s = GetStream(relativeUri, assemblyName);
+        if (s == null) { return null; }
+
+        using (s)
+        {
+            BitmapImage bmp = new();
+            bmp.BeginInit();
+            bmp.StreamSource = s;
+            bmp.EndInit();
+            bmp.Freeze();
+            return bmp;
+        }
+    }
+
+    public BitmapImage GetBitmap(string relativeUri) => GetBitmap(relativeUri, MesExtensionMethods.GetExecutingAssemblyName());
 }

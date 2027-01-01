@@ -5,39 +5,38 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
 
-namespace MinoriEditorShell.Platforms.Wpf.Converters
+namespace MinoriEditorShell.Platforms.Wpf.Converters;
+
+public class TreeViewIndentConverter : IValueConverter
 {
-    public class TreeViewIndentConverter : IValueConverter
+    public double Indent { get; set; }
+
+    private static int GetItemDepth(TreeViewItem item)
     {
-        public double Indent { get; set; }
+        DependencyObject target = item;
 
-        private static int GetItemDepth(TreeViewItem item)
+        var depth = 0;
+        do
         {
-            DependencyObject target = item;
+            if (target is TreeView)
+                return depth - 1;
+            if (target is TreeViewItem)
+                depth++;
+        } while ((target = VisualTreeHelper.GetParent(target)) != null);
 
-            var depth = 0;
-            do
-            {
-                if (target is TreeView)
-                    return depth - 1;
-                if (target is TreeViewItem)
-                    depth++;
-            } while ((target = VisualTreeHelper.GetParent(target)) != null);
+        return 0;
+    }
 
-            return 0;
-        }
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (!(value is TreeViewItem item))
+            return new Thickness(0);
 
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            if (!(value is TreeViewItem item))
-                return new Thickness(0);
+        return new Thickness(Indent * GetItemDepth(item), 0, 0, 0);
+    }
 
-            return new Thickness(Indent * GetItemDepth(item), 0, 0, 0);
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            throw new NotImplementedException();
-        }
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
     }
 }

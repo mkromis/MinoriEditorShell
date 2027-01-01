@@ -6,79 +6,78 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 
-namespace MinoriEditorShell.Platforms.Wpf.Controls
+namespace MinoriEditorShell.Platforms.Wpf.Controls;
+
+public class MesClippingHwndHost : HwndHost
 {
-    public class MesClippingHwndHost : HwndHost
+    private HwndSource _source;
+
+    public static readonly DependencyProperty ContentProperty = DependencyProperty.Register(
+        "Content", typeof(Visual), typeof(MesClippingHwndHost),
+        new PropertyMetadata(OnContentChanged));
+
+    private static void OnContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        private HwndSource _source;
+        MesClippingHwndHost hwndHost = (MesClippingHwndHost)d;
 
-        public static readonly DependencyProperty ContentProperty = DependencyProperty.Register(
-            "Content", typeof(Visual), typeof(MesClippingHwndHost),
-            new PropertyMetadata(OnContentChanged));
-
-        private static void OnContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        if (e.OldValue != null)
         {
-            MesClippingHwndHost hwndHost = (MesClippingHwndHost)d;
+            hwndHost._source?.RootVisual = null;
 
-            if (e.OldValue != null)
-            {
-                hwndHost._source?.RootVisual = null;
-
-                hwndHost.RemoveLogicalChild(e.OldValue);
-            }
-
-            if (e.NewValue != null)
-            {
-                hwndHost.AddLogicalChild(e.NewValue);
-                hwndHost._source?.RootVisual = (Visual)e.NewValue;
-            }
+            hwndHost.RemoveLogicalChild(e.OldValue);
         }
 
-        public Visual Content
+        if (e.NewValue != null)
         {
-            get => (Visual)GetValue(ContentProperty);
-            set => SetValue(ContentProperty, value);
+            hwndHost.AddLogicalChild(e.NewValue);
+            hwndHost._source?.RootVisual = (Visual)e.NewValue;
         }
+    }
 
-        protected override IEnumerator LogicalChildren
+    public Visual Content
+    {
+        get => (Visual)GetValue(ContentProperty);
+        set => SetValue(ContentProperty, value);
+    }
+
+    protected override IEnumerator LogicalChildren
+    {
+        get
         {
-            get
+            if (Content != null)
             {
-                if (Content != null)
-                {
-                    yield return Content;
-                }
+                yield return Content;
             }
         }
+    }
 
-        protected override HandleRef BuildWindowCore(HandleRef hwndParent)
+    protected override HandleRef BuildWindowCore(HandleRef hwndParent)
+    {
+        HwndSourceParameters param = new("MinoriEditorStudioClippingHwndHost", (int)Width, (int)Height)
         {
-            HwndSourceParameters param = new("MinoriEditorStudioClippingHwndHost", (Int32)Width, (Int32)Height)
-            {
-                ParentWindow = hwndParent.Handle,
-                WindowStyle = NativeMethods.WS_VISIBLE | NativeMethods.WS_CHILD,
-            };
+            ParentWindow = hwndParent.Handle,
+            WindowStyle = NativeMethods.WS_VISIBLE | NativeMethods.WS_CHILD,
+        };
 
-            _source = new HwndSource(param)
-            {
-                RootVisual = Content
-            };
-
-            return new HandleRef(null, _source.Handle);
-        }
-
-        protected override void DestroyWindowCore(HandleRef hwnd)
+        _source = new HwndSource(param)
         {
-            _source.Dispose();
-            _source = null;
-        }
+            RootVisual = Content
+        };
 
-        protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
-        {
-            // If we don't do this, HwndHost doesn't seem to pick up on all size changes.
-            UpdateWindowPos();
+        return new HandleRef(null, _source.Handle);
+    }
 
-            base.OnRenderSizeChanged(sizeInfo);
-        }
+    protected override void DestroyWindowCore(HandleRef hwnd)
+    {
+        _source.Dispose();
+        _source = null;
+    }
+
+    protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
+    {
+        // If we don't do this, HwndHost doesn't seem to pick up on all size changes.
+        UpdateWindowPos();
+
+        base.OnRenderSizeChanged(sizeInfo);
     }
 }

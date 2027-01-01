@@ -3,26 +3,25 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace MinoriEditorShell.Platforms.Wpf.Controls
+namespace MinoriEditorShell.Platforms.Wpf.Controls;
+
+public class MesPanesStyleSelector : StyleSelector
 {
-    public class MesPanesStyleSelector : StyleSelector
+    public Style ToolStyle { get; set; }
+    public Style DocumentStyle { get; set; }
+
+    public override Style SelectStyle(object item, DependencyObject container)
     {
-        public Style ToolStyle { get; set; }
-        public Style DocumentStyle { get; set; }
-
-        public override Style SelectStyle(Object item, DependencyObject container)
+        switch (item)
         {
-            switch (item)
-            {
-                case IMesTool _:
-                    return ToolStyle;
+            case IMesTool _:
+                return ToolStyle;
 
-                case IMesDocument _:
-                    return DocumentStyle;
+            case IMesDocument _:
+                return DocumentStyle;
 
-                default:
-                    return base.SelectStyle(item, container);
-            }
+            default:
+                return base.SelectStyle(item, container);
         }
     }
 }

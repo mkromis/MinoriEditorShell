@@ -1,11 +1,10 @@
 ﻿using System;
 
-namespace MinoriEditorShell.VirtualCanvas.Services
-{
-    public interface IMesRectangleSelectionGesture
-    {
-        event EventHandler ZoomReset;
+namespace MinoriEditorShell.VirtualCanvas.Services;
 
-        ConsoleModifiers ConsoleModifiers { get; set; }
-    }
+public interface IMesRectangleSelectionGesture
+{
+    event EventHandler ZoomReset;
+
+    ConsoleModifiers ConsoleModifiers { get; set; }
 }

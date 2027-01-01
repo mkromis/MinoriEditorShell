@@ -1,18 +1,17 @@
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+public class MesEditorFileType
 {
-    public class MesEditorFileType
+    public string Name { get; set; }
+    public string FileExtension { get; set; }
+
+    public MesEditorFileType(string name, string fileExtension)
     {
-        public string Name { get; set; }
-        public string FileExtension { get; set; }
+        Name = name;
+        FileExtension = fileExtension;
+    }
 
-        public MesEditorFileType(string name, string fileExtension)
-        {
-            Name = name;
-            FileExtension = fileExtension;
-        }
-
-        public MesEditorFileType()
-        {
-        }
+    public MesEditorFileType()
+    {
     }
 }

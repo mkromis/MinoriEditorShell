@@ -1,19 +1,18 @@
 using MinoriEditorShell.Services;
 using MvvmCross;
 
-namespace SimpleDemo.RibbonWpfCore
+namespace SimpleDemo.RibbonWpfCore;
+
+/// <summary>
+/// Interaction logic for MainWindow.xaml
+/// </summary>
+public partial class MainWindow
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow
+    public MainWindow()
     {
-        public MainWindow()
-        {
-            InitializeComponent();
+        InitializeComponent();
 
 #warning fix theme
-            //Mvx.IoCProvider.Resolve<IMesThemeManager>().SetCurrentTheme("Blue");
-        }
+        //Mvx.IoCProvider.Resolve<IMesThemeManager>().SetCurrentTheme("Blue");
     }
 }

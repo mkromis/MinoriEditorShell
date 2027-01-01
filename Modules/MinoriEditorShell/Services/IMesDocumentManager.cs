@@ -1,33 +1,32 @@
 using MvvmCross.ViewModels;
 using System;
 
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+public interface IMesDocumentManager
 {
-    public interface IMesDocumentManager
-    {
-        event EventHandler ActiveDocumentChanging;
+    event EventHandler ActiveDocumentChanging;
 
-        event EventHandler ActiveDocumentChanged;
+    event EventHandler ActiveDocumentChanged;
 
-        Boolean ShowFloatingWindowsInTaskbar { get; set; }
+    bool ShowFloatingWindowsInTaskbar { get; set; }
 
-        IMesDocumentManagerView ManagerView { get; set; }
+    IMesDocumentManagerView ManagerView { get; set; }
 
-        IMesLayoutItem ActiveItem { get; set; }
+    IMesLayoutItem ActiveItem { get; set; }
 
-        IMesDocument SelectedDocument { get; }
+    IMesDocument SelectedDocument { get; }
 
-        MvxObservableCollection<IMesDocument> Documents { get; }
-        MvxObservableCollection<IMesTool> Tools { get; }
+    MvxObservableCollection<IMesDocument> Documents { get; }
+    MvxObservableCollection<IMesTool> Tools { get; }
 
-        void ShowTool<TTool>() where TTool : IMesTool;
+    void ShowTool<TTool>() where TTool : IMesTool;
 
-        void ShowTool(IMesTool model);
+    void ShowTool(IMesTool model);
 
-        void OpenDocument(IMesDocument model);
+    void OpenDocument(IMesDocument model);
 
-        void CloseDocument(IMesDocument document);
+    void CloseDocument(IMesDocument document);
 
-        void Close();
-    }
+    void Close();
 }

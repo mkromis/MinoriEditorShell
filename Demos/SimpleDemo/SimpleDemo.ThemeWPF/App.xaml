@@ -1,0 +1,9 @@
+﻿<mvx:MvxApplication
+    x:Class="SimpleDemo.ThemeWpf.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:SimpleDemo.ThemeWpf"
+    xmlns:mvx="clr-namespace:MvvmCross.Platforms.Wpf.Views;assembly=MvvmCross.Platforms.Wpf">
+    <Application.Resources>
+    </Application.Resources>
+</mvx:MvxApplication>

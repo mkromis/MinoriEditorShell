@@ -1,6 +1,5 @@
 <Solution>
   <Folder Name="/!Solution Items/">
-    <File Path=".editorconfig" />
     <File Path=".github/workflows/build.yml" />
     <File Path="CHANGELOG.md" />
     <File Path="coverlet.runsettings" />
@@ -23,6 +22,7 @@
   <Folder Name="/Demos/SimpleDemo/">
     <Project Path="Demos/SimpleDemo/SimpleDemo.Core/SimpleDemo.Core.csproj" />
     <Project Path="Demos/SimpleDemo/SimpleDemo.RibbonWpf/SimpleDemo.RibbonWpf.csproj" />
+    <Project Path="Demos/SimpleDemo/SimpleDemo.ThemeWPF/SimpleDemo.ThemeWpf.csproj" />
     <Project Path="Demos/SimpleDemo/SimpleDemo.Wpf/SimpleDemo.Wpf.csproj" />
   </Folder>
   <Folder Name="/Modules/">

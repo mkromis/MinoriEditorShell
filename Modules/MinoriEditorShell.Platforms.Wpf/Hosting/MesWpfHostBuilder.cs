@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using MinoriEditorShell.Modules.Services;
 using MinoriEditorShell.Platforms.Wpf.Presenters;
-using MinoriEditorShell.Platforms.Wpf.ViewModels;
+using MinoriEditorShell.Platforms.Wpf.Services;
 using MinoriEditorShell.Services;
 using MinoriEditorShell.ViewModels;
 using MvvmCross.Base;
@@ -29,7 +29,7 @@ public class MesWpfHostBuilder : MvxHostBuilder
 
     private void Initialize(Window mainWindow)
     {
-        UsePresenter<MesWpfPresenter>();
+        UsePresenter<MesWpfViewPresenter>();
         UseViewDispatcher<MvxWpfViewDispatcher>();
 
         // Mes checks
@@ -44,7 +44,7 @@ public class MesWpfHostBuilder : MvxHostBuilder
 
         // This should be the main content control of the main window, where views will be displayed.
         Services.AddSingleton<ContentControl>(_ => (ContentControl)mainWindow);
-        Services.AddSingleton<IMvxWpfViewPresenter, MvxWpfViewPresenter>();
+        Services.AddSingleton<IMvxWpfViewPresenter, MesWpfViewPresenter>();
 
         // Aliases
         Services.AddSingleton<IMvxMainThreadAsyncDispatcher>(sp => sp.GetRequiredService<IMvxViewDispatcher>());
@@ -56,9 +56,10 @@ public class MesWpfHostBuilder : MvxHostBuilder
 
         // Custom MES services
         Services.AddSingleton<IMesDocumentManager, MesDocumentManagerViewModel>();
-        Services.AddSingleton<IMesStatusBar, MesStatusBarViewModel>();
         Services.AddSingleton<IMesLayoutItemStatePersister, MesLayoutItemStatePersister>();
+        Services.AddSingleton<IMesStatusBar, MesStatusBarViewModel>();
         Services.AddSingleton<IMesSettingsManager, MesSettingsManagerViewModel>();
+        Services.AddSingleton<IMesThemeManager, MesThemeManager>();
 
         // Here we need to register the Views and ViewModels, but has to be done after the ServiceProvider is built.
         // This is a lazy registration, where we will scan all assemblies for Views and ViewModels and register them in the container.
@@ -69,7 +70,7 @@ public class MesWpfHostBuilder : MvxHostBuilder
 
             Type[] allTypes = [.. AppDomain.CurrentDomain.GetAssemblies().SelectMany(assembly => assembly.GetTypes())];
             Type[] viewmodels = [.. allTypes.Where(x => x.IsSubclassOf(typeof(MvxViewModel)))];
-            Type[] views = [.. allTypes.Where(x => x.IsSubclassOf(typeof(MvxWpfView)) && !x.IsSubclassOf(typeof(IMvxWindow)))];
+            Type[] views = [.. allTypes.Where(x => x.IsSubclassOf(typeof(MvxWpfView)) || x.IsSubclassOf(typeof(Window)) /*&& !x.IsSubclassOf(typeof(IMvxWindow))*/)];
 
             foreach (Type viewModel in viewmodels)
             {

@@ -2,34 +2,33 @@
 using System.Collections.ObjectModel;
 using System.Drawing;
 
-namespace MinoriEditorShell.VirtualCanvas.Services
+namespace MinoriEditorShell.VirtualCanvas.Services;
+
+public class VisualChangeEventArgs : EventArgs
 {
-    public class VisualChangeEventArgs : EventArgs
+    public int Added { get; set; }
+    public int Removed { get; set; }
+
+    public VisualChangeEventArgs(int added, int removed)
     {
-        public Int32 Added { get; set; }
-        public Int32 Removed { get; set; }
-
-        public VisualChangeEventArgs(Int32 added, Int32 removed)
-        {
-            Added = added;
-            Removed = removed;
-        }
+        Added = added;
+        Removed = removed;
     }
+}
 
-    public interface IMesVirtualCanvasControl
-    {
-        IMesContentCanvas ContentCanvas { get; }
-        Double ExtentWidth { get; }
-        Double ExtentHeight { get; }
-        Double ViewportWidth { get; }
-        Double ViewportHeight { get; }
+public interface IMesVirtualCanvasControl
+{
+    IMesContentCanvas ContentCanvas { get; }
+    double ExtentWidth { get; }
+    double ExtentHeight { get; }
+    double ViewportWidth { get; }
+    double ViewportHeight { get; }
 
-        ObservableCollection<IMesVirtualChild> VirtualChildren { get; }
-        SizeF Extent { get; }
-        Int32 LiveVisualCount { get; }
+    ObservableCollection<IMesVirtualChild> VirtualChildren { get; }
+    SizeF Extent { get; }
+    int LiveVisualCount { get; }
 
-        event EventHandler<VisualChangeEventArgs> VisualsChanged;
+    event EventHandler<VisualChangeEventArgs> VisualsChanged;
 
-        void AddVirtualChild(IMesVirtualChild shape);
-    }
+    void AddVirtualChild(IMesVirtualChild shape);
 }

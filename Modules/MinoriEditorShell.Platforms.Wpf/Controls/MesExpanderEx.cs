@@ -1,14 +1,13 @@
 using System.Windows;
 using System.Windows.Controls;
 
-namespace MinoriEditorShell.Platforms.Wpf.Controls
+namespace MinoriEditorShell.Platforms.Wpf.Controls;
+
+public class MesExpanderEx : Expander
 {
-    public class MesExpanderEx : Expander
+    static MesExpanderEx()
     {
-        static MesExpanderEx()
-        {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(MesExpanderEx),
-                new FrameworkPropertyMetadata(typeof(MesExpanderEx)));
-        }
+        DefaultStyleKeyProperty.OverrideMetadata(typeof(MesExpanderEx),
+            new FrameworkPropertyMetadata(typeof(MesExpanderEx)));
     }
 }

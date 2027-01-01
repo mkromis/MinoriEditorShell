@@ -1,20 +1,19 @@
 using System;
 
-namespace MinoriEditorShell.Platforms.Wpf.Themes
+namespace MinoriEditorShell.Platforms.Wpf.Themes;
+
+/// <summary>
+/// Light theme definition
+/// </summary>
+public class MesLightTheme : MesThemeBase
 {
     /// <summary>
-    /// Light theme definition
+    /// Name of the light theme
     /// </summary>
-    public class MesLightTheme : MesThemeBase
-    {
-        /// <summary>
-        /// Name of the light theme
-        /// </summary>
-        public override String Name => Properties.Resources.ThemeLightName;
+    public override string Name => Properties.Resources.ThemeLightName;
 
-        /// <summary>
-        /// Light theme constructor
-        /// </summary>
-        public MesLightTheme() : base() => Add(new Uri("pack://application:,,,/MinoriEditorShell.Platforms.Wpf;component/Themes/LightTheme.xaml"));
-    }
+    /// <summary>
+    /// Light theme constructor
+    /// </summary>
+    public MesLightTheme() : base() => Add(new Uri("pack://application:,,,/MinoriEditorShell.Platforms.Wpf;component/Themes/LightTheme.xaml"));
 }

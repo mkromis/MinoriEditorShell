@@ -1,6 +1,5 @@
-﻿namespace MinoriEditorShell.VirtualCanvas.Services
+﻿namespace MinoriEditorShell.VirtualCanvas.Services;
+
+public interface IMesAutoScroll
 {
-    public interface IMesAutoScroll
-    {
-    }
 }

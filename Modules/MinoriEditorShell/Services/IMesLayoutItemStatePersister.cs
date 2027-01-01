@@ -1,11 +1,10 @@
 using System;
 
-namespace MinoriEditorShell.Services
-{
-    public interface IMesLayoutItemStatePersister
-    {
-        Boolean SaveState(IMesDocumentManager shell, IMesDocumentManagerView shellView, String fileName);
+namespace MinoriEditorShell.Services;
 
-        Boolean LoadState(IMesDocumentManager shell, IMesDocumentManagerView shellView, String fileName);
-    }
+public interface IMesLayoutItemStatePersister
+{
+    bool SaveState(IMesDocumentManager shell, IMesDocumentManagerView shellView, string fileName);
+
+    bool LoadState(IMesDocumentManager shell, IMesDocumentManagerView shellView, string fileName);
 }

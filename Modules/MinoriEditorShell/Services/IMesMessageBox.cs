@@ -1,9 +1,8 @@
 ﻿using System;
 
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+public interface IMesMessageBox
 {
-    public interface IMesMessageBox
-    {
-        void Alert(String text, String caption);
-    }
+    void Alert(string text, string caption);
 }

@@ -2,21 +2,20 @@ using MinoriEditorShell.Platforms.Wpf.Win32;
 using System;
 using System.Windows;
 
-namespace MinoriEditorShell.Platforms.Wpf.Controls
+namespace MinoriEditorShell.Platforms.Wpf.Controls;
+
+public static class MesHwndMouse
 {
-    public static class MesHwndMouse
+    public static Point GetCursorPosition()
     {
-        public static Point GetCursorPosition()
-        {
-            NativeMethods.NativePoint point = new();
-            NativeMethods.GetCursorPos(ref point);
-            return new Point(point.X, point.Y);
-        }
-
-        public static void SetCursorPosition(Point point) => NativeMethods.SetCursorPos((Int32)point.X, (Int32)point.Y);
-
-        public static void ShowCursor() => NativeMethods.ShowCursor(true);
-
-        public static void HideCursor() => NativeMethods.ShowCursor(false);
+        NativeMethods.NativePoint point = new();
+        NativeMethods.GetCursorPos(ref point);
+        return new Point(point.X, point.Y);
     }
+
+    public static void SetCursorPosition(Point point) => NativeMethods.SetCursorPos((int)point.X, (int)point.Y);
+
+    public static void ShowCursor() => NativeMethods.ShowCursor(true);
+
+    public static void HideCursor() => NativeMethods.ShowCursor(false);
 }

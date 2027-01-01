@@ -11,30 +11,29 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 
-namespace MinoriEditorShell.VirtualCanvas.Platforms.Wpf.Tests
+namespace MinoriEditorShell.VirtualCanvas.Platforms.Wpf.Tests;
+
+[TestClass()]
+public class PluginTests : MvxIoCSupportingTest
 {
-    [TestClass()]
-    public class PluginTests : MvxIoCSupportingTest
+    [TestInitialize]
+    public void Init() => Setup();
+
+    [TestMethod, Ignore("Update needed")]
+    public void LoadTest()
     {
-        [TestInitialize]
-        public void Init() => Setup();
-
-        [TestMethod, Ignore("Update needed")]
-        public void LoadTest()
+        System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(new Action(() =>
         {
-            System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(new Action(() =>
-            {
-                throw new NotImplementedException();
-                //Plugin plugin = new();
-                //plugin.Load(Ioc);
+            throw new NotImplementedException();
+            //Plugin plugin = new();
+            //plugin.Load(Ioc);
 
-                //Assert.IsNotNull(Ioc.Resolve<IMesAutoScroll>());
-                //Assert.IsNotNull(Ioc.Resolve<IMesContentCanvas>());
-                //Assert.IsNotNull(Ioc.Resolve<IMesMapZoom>());
-                //Assert.IsNotNull(Ioc.Resolve<IMesPan>());
-                //Assert.IsNotNull(Ioc.Resolve<IMesRectangleSelectionGesture>());
-                //Assert.IsNotNull(Ioc.Resolve<IMesVirtualCanvasControl>());
-            }));
-        }
+            //Assert.IsNotNull(Ioc.Resolve<IMesAutoScroll>());
+            //Assert.IsNotNull(Ioc.Resolve<IMesContentCanvas>());
+            //Assert.IsNotNull(Ioc.Resolve<IMesMapZoom>());
+            //Assert.IsNotNull(Ioc.Resolve<IMesPan>());
+            //Assert.IsNotNull(Ioc.Resolve<IMesRectangleSelectionGesture>());
+            //Assert.IsNotNull(Ioc.Resolve<IMesVirtualCanvasControl>());
+        }));
     }
 }

@@ -1,10 +1,9 @@
 ﻿using MvvmCross.Commands;
 using MvvmCross.ViewModels;
 
-namespace MinoriEditorShell.Services
+namespace MinoriEditorShell.Services;
+
+public interface IMesSettingsManager : IMvxViewModel
 {
-    public interface IMesSettingsManager : IMvxViewModel
-    {
-        IMvxCommand ShowCommand { get; }
-    }
+    IMvxCommand ShowCommand { get; }
 }
