@@ -1,5 +1,7 @@
+using Microsoft.Extensions.DependencyInjection;
 using MinoriEditorShell.Services;
 using MvvmCross;
+using MvvmCross.Hosting;
 using MvvmCross.ViewModels;
 using MvvmCross.Views;
 using System;
@@ -23,9 +25,9 @@ public class MesGeneralSettingsViewModel : MvxViewModel, IMesSettings
     private IMesTheme _selectedTheme;
     private string _selectedLanguage;
 
-    public MesGeneralSettingsViewModel(IMesThemeManager themeManager)
+    public MesGeneralSettingsViewModel()
     {
-        _themeManager = themeManager;
+        _themeManager = MvxHost.Current?.Services.GetRequiredService<IMesThemeManager>();
         SelectedTheme = _themeManager.CurrentTheme;
         SelectedLanguage = Properties.Settings.Default.LanguageCode;
     }

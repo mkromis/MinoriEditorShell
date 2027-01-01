@@ -2,7 +2,6 @@ using AvalonDock.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using MinoriEditorShell.Services;
 using MinoriEditorShell.ViewModels;
-using MvvmCross;
 using MvvmCross.Hosting;
 using System;
 using System.Collections.Generic;

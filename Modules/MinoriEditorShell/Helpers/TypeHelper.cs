@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.Extensions.DependencyInjection;
+using MvvmCross.Hosting;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -31,7 +33,7 @@ public static class TypeHelper
             foreach (Type type in hasFlags)
             {
                 Debug.WriteLine($"TypeHelper: Found type {type.FullName} in assembly {assembly.FullName}");
-                //results.Add((T)Activator.CreateInstance(type));
+                results.Add((T)Activator.CreateInstance(type));
             }
         }
         return [..results];

@@ -35,11 +35,10 @@ public class MesWindow : MetroWindow, IMesWindow, IMvxWindow, IMvxWpfView
                 return field;
             }
 
-#warning fix binding context
-            //if (Mvx.IoCProvider != null)
-            //{
-            //    this.CreateBindingContext();
-            //}
+            if (MvxHost.Current?.Services != null)
+            {
+                this.CreateBindingContext();
+            }
 
             return field;
         }
@@ -98,7 +97,6 @@ public class MesWindow : MetroWindow, IMesWindow, IMvxWindow, IMvxWpfView
         string themeName = Properties.Settings.Default.ThemeName;
         if (String.IsNullOrEmpty(themeName)) themeName = blueTheme;
 
-#warning Fix Theme
         // Set theme from name
         IMesThemeManager manager = MvxHost.Current?.Services.GetRequiredService<IMesThemeManager>();
         IMesTheme theme = manager.Themes.FirstOrDefault(x => x.GetType().Name == themeName);

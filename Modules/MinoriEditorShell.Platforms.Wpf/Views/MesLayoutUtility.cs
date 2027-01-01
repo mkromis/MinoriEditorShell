@@ -1,7 +1,10 @@
 using AvalonDock;
 using AvalonDock.Layout;
 using AvalonDock.Serializer.Xml;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using MinoriEditorShell.Services;
+using MvvmCross.Hosting;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -34,7 +37,7 @@ internal static class MesLayoutUtility
                         tool.IsVisible = anchorable.IsVisible;
 
 #warning tool.Activate
-                        //if (anchorable.IsActive)
+                        if (anchorable.IsActive)
                         //    tool.Activate();
 
                         // Property not found
@@ -64,8 +67,11 @@ internal static class MesLayoutUtility
         {
             layoutSerializer.Deserialize(stream);
         }
-        catch
+        catch (Exception ex)
         {
+            ILoggerFactory logFactory = MvxHost.Current?.Services.GetRequiredService<ILoggerFactory>();
+            var log = logFactory?.CreateLogger(typeof(MesLayoutUtility));
+            log?.LogError(ex, "Error deserializing layout");
         }
     }
 }
